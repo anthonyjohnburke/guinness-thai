@@ -4796,3 +4796,9 @@ body.radar-not-visible .christmas-banner {
     margin-top: 16px;
   }
 }
+
+/* Mobile typography: smaller headline figures and consistent section headings. */
+@media (max-width: 768px) {
+  #top-stats .stat-number { font-size: 1.75rem; }
+  .intro-heading { font-size: 1.75rem; }
+}
