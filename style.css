@@ -4876,3 +4876,38 @@ body.radar-not-visible .christmas-banner {
   #intro .mobile-map-panel #mobile-load-map { width: 100%; max-width: none; margin: 0; }
   #intro .mobile-map-panel:not(:has(#mobile-load-map)) { display: none; }
 }
+
+/* Mobile expanded information panels: preserve the collapsed thirds grid. */
+@media (max-width: 768px) {
+  #suggest-section:has(> #mobile-story-section.is-open, > #mobile-nearby-section.is-open) > :is(#mobile-story-section, #mobile-nearby-section),
+  .insight-strip:has(> #mobile-contact-section.is-open, > #mobile-faq-section.is-open) > :is(#mobile-contact-section, #mobile-faq-section) {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+  #suggest-section > .mobile-collapse.is-open > .mobile-collapse-content,
+  .insight-strip > .mobile-collapse.is-open > .mobile-collapse-content {
+    box-sizing: border-box; width: 100%; padding: 18px 0 8px;
+  }
+  #mobile-nearby-section .nearby-actions {
+    display: flex; flex-direction: column; align-items: stretch;
+    width: 100%; max-width: none; gap: 10px; margin-inline: 0;
+  }
+  #mobile-story-section #toggle-featured-btn,
+  #mobile-nearby-section #find-nearby-btn,
+  #mobile-barstool-section .contact-link,
+  #mobile-faq-section .contact-link,
+  #mobile-contact-section .contact-link,
+  #mobile-nearby-section #radius-select {
+    box-sizing: border-box; display: block; width: 100%; max-width: none;
+    min-height: 44px; margin-inline: 0; text-align: center;
+    border: 1px solid #587b32; background-color: #12190e; color: #fff;
+  }
+  #mobile-story-section #toggle-featured-btn:hover,
+  #mobile-nearby-section #find-nearby-btn:hover,
+  #mobile-barstool-section .contact-link:hover,
+  #mobile-faq-section .contact-link:hover,
+  #mobile-contact-section .contact-link:hover {
+    border-color: #9bd75a; background-color: #1b2813; color: #fff;
+  }
+  #mobile-nearby-section #radius-select { color-scheme: dark; }
+}
