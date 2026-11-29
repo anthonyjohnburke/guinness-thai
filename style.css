@@ -4782,7 +4782,7 @@ body.radar-not-visible .christmas-banner {
   #suggest-section > .mobile-collapse > .mobile-collapse-toggle span,
   .insight-strip > .mobile-collapse > .mobile-collapse-toggle span { font-size: 17px; }
   #footer { border-top: 1px solid #333; padding-top: 14px; }
-  #mobile-footer-content p { font-size: 10px; line-height: 1.6; color: #999; text-align: left; margin: 0; }
+  #mobile-footer-content p { font-size: 10px; line-height: 1.6; color: #999; text-align: center; margin: 0; }
 }
 @media (max-width: 360px) {
   #suggest-section, .insight-strip { width: calc(100% - 40px); }
@@ -4865,7 +4865,7 @@ body.radar-not-visible .christmas-banner {
 
 /* Mobile map invitation: separate the chart from the map. */
 @media (max-width: 768px) {
-  #intro .mobile-chart-map-divider { margin: 32px 0; }
+  #intro .mobile-chart-map-divider { margin: 32px 0 72px; }
   #intro .mobile-map-panel {
     box-sizing: border-box; width: 100%; margin: 0 0 32px;
     padding: 20px 16px; border: 1px solid #405b26;
