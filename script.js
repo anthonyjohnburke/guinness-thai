@@ -1388,7 +1388,7 @@ if (nearbyBtn) {
       btn.addEventListener("click", () => { selectedArea = area; selectedPub = null; closeSuggestions(); if (area === null) search.value = ""; expanded = false; renderChart(); });
       areas.appendChild(btn);
     });
-    function renderChart(animate = false) {
+    function renderChart() {
       const q = search.value.trim().toLowerCase();
       const active = !!q || selectedArea !== null;
       desktopPromotionFilterActive = active;
@@ -1427,8 +1427,7 @@ if (nearbyBtn) {
   <div class="bar-bottom">
     <div class="bar-wrap">
       <div class="bar"
-           style="width:${animate ? 0 : width}%"
-           data-width="${width}%"
+           style="width:${width}%"
            title="Verified ${formatDate(pub.last_updated)}">
       </div>
     </div>
@@ -1465,10 +1464,6 @@ priceEl.addEventListener("click", (e) => {
   }, 1000);
 });
 
-setTimeout(() => {
-  const mainBar = row.querySelector(".bar");
-  if (mainBar) mainBar.style.width = mainBar.dataset.width;
-}, animate ? 150 + Math.min(i, 15) * 35 : 0);
       });
 
       chart.querySelectorAll('.bar-label.clickable').forEach(el => {
@@ -1485,7 +1480,7 @@ setTimeout(() => {
     toggleChartBtn.addEventListener("click",()=>{expanded=!expanded;renderChart();});
     mobileChart.addEventListener("change",()=>renderChart());
     controls.hidden=false;
-    renderChart(true);
+    renderChart();
     document.getElementById("chart-loading-controls")?.remove();
     chart.removeAttribute("aria-busy");
 
