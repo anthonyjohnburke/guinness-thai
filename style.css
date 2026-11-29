@@ -1082,7 +1082,8 @@ input, button {
 }
 
 #footer a {
-  color: inherit;
+  color: inherit !important;
+  text-decoration: underline;
 }
 
 .footer-inner {
@@ -4781,10 +4782,17 @@ body.radar-not-visible .christmas-banner {
   #suggest-section > .mobile-collapse > .mobile-collapse-toggle span,
   .insight-strip > .mobile-collapse > .mobile-collapse-toggle span { font-size: 17px; }
   #footer { border-top: 1px solid #333; padding-top: 14px; }
-  #mobile-footer-content p { font-size: 12px; line-height: 1.6; color: #999; text-align: left; margin: 0; }
+  #mobile-footer-content p { font-size: 10px; line-height: 1.6; color: #999; text-align: left; margin: 0; }
 }
 @media (max-width: 360px) {
   #suggest-section, .insight-strip { width: calc(100% - 40px); }
   #suggest-section > .mobile-collapse > .mobile-collapse-toggle,
   .insight-strip > .mobile-collapse > .mobile-collapse-toggle { font-size: 11px; padding-inline: 6px; }
+}
+
+/* Extra breathing room above the main price-watch heading on mobile. */
+@media (max-width: 768px) {
+  #intro > .intro-col-wide > .intro-heading:first-child {
+    margin-top: 16px;
+  }
 }
