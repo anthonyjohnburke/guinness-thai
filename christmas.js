@@ -9,6 +9,7 @@ const CHRISTMAS_URL =
 
 let dinners = [];
 let currentSort = 'price';
+let currentCourse = 'all';
 let visitorLocation = null;
 let lastMenuTrigger = null;
 
@@ -146,8 +147,31 @@ function pubDistance(row) {
    SORTING
    ========================================================= */
 
+const courseFields = [
+  ['price_1_course', '1 course'], ['price_2_course', '2 courses'],
+  ['price_3_course', '3 courses'], ['price_buffet', 'Buffet']
+];
+// Only accept a single explicit numeric price, not ranges or free text.
+function coursePrice(value) {
+  const raw = String(value ?? '').trim().replace(/^฿\s*/, '').replace(/,/g, '');
+  return /^\d+(?:\.\d+)?$/.test(raw) ? price(raw) : Infinity;
+}
+function courseOptions(row) {
+  return courseFields.filter(([key]) => Number.isFinite(coursePrice(row[key])));
+}
+function comparisonPrice(row) {
+  if (currentCourse !== 'all') return coursePrice(row[currentCourse]);
+  const options = courseOptions(row);
+  return options.length ? Math.min(...options.map(([key]) => coursePrice(row[key]))) : price(row.dinner_price);
+}
+function renderPrices(row) {
+  const options = courseOptions(row);
+  if (!options.length) return `<div class="card-price">฿${esc(formatPrice(row.dinner_price))}<small>per person</small></div>`;
+  return `<div class="course-prices">${options.map(([key,label]) => `<div class="course-price${currentCourse === key ? ' selected-course' : ''}"><span>${label}</span><strong>฿${esc(formatPrice(row[key]))}</strong></div>`).join('')}</div><div class="course-unit">Per person</div>`;
+}
+
 function sortedRows() {
-  return [...dinners].sort((a, b) => {
+  return dinners.filter(row => currentCourse === 'all' || Number.isFinite(coursePrice(row[currentCourse]))).sort((a, b) => {
     if (
       currentSort === 'nearest' &&
       visitorLocation
@@ -157,8 +181,8 @@ function sortedRows() {
 
       return (
         (distanceA - distanceB) ||
-        price(a.dinner_price) -
-          price(b.dinner_price) ||
+        comparisonPrice(a) -
+          comparisonPrice(b) ||
         String(a.name || '').localeCompare(
           String(b.name || '')
         )
@@ -172,8 +196,8 @@ function sortedRows() {
     }
 
     return (
-      price(a.dinner_price) -
-        price(b.dinner_price) ||
+      comparisonPrice(a) -
+        comparisonPrice(b) ||
       String(a.name || '').localeCompare(
         String(b.name || '')
       )
@@ -231,7 +255,7 @@ function render() {
   if (!rows.length) {
     grid.innerHTML = `
       <div class="christmas-empty">
-        No Christmas dinners are listed yet.
+        ${currentCourse === 'all' ? 'No Christmas dinners are listed yet.' : 'No confirmed prices for this menu type yet. Try All menus.'}
       </div>
     `;
     return;
@@ -375,12 +399,7 @@ function render() {
 
           <div class="card-body">
 
-            <div class="card-price">
-              ฿${esc(
-                formatPrice(r.dinner_price)
-              )}
-              <small>per person</small>
-            </div>
+            ${renderPrices(r)}
 
             <p class="card-summary">
               ${esc(
@@ -797,7 +816,7 @@ async function load() {
     dinners = data.filter(
       (row) =>
         row.name &&
-        row.dinner_price
+        (row.dinner_price || courseOptions(row).length)
     );
 
     render();
@@ -861,6 +880,17 @@ document
 
 updateSortButtons();
 
+document.querySelectorAll('.course-btn').forEach(button => {
+  button.addEventListener('click', () => {
+    currentCourse = button.dataset.course;
+    document.querySelectorAll('.course-btn').forEach(item => {
+      const active = item === button;
+      item.classList.toggle('active', active);
+      item.setAttribute('aria-pressed', String(active));
+    });
+    render();
+  });
+});
 
 /* =========================================================
    MOBILE — SWIPE DOWN TO CLOSE MENU
