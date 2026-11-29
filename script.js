@@ -754,11 +754,43 @@ function ensureMapInitialized(pubs) {
     const mobileLoadButton = document.getElementById("mobile-load-map");
     if (mobileLoadButton) mobileLoadButton.remove();
 
+const bounds = new mapboxgl.LngLatBounds();
+let validCount = 0;
+
+const geojson = {
+  type: "FeatureCollection",
+  features: pubs
+    .filter(p => p.lat && p.lon)
+    .map((p, i) => {
+      const lat = parseFloat(p.lat);
+      const lon = parseFloat(p.lon);
+
+      if (isNaN(lat) || isNaN(lon)) return null;
+
+      validCount++;
+      bounds.extend([lon, lat]);
+
+      return {
+        type: "Feature",
+        id: `${p.name}-${i}`,
+        geometry: {
+          type: "Point",
+          coordinates: [lon, lat]
+        },
+        properties: p
+      };
+    })
+    .filter(Boolean)
+};
+
+    const initialBounds = window.innerWidth > 768 && validCount > 1;
+
     map = new mapboxgl.Map({
       container: "map",
       style: "mapbox://styles/pixelboxer/cmo3us6sr000t01qz331vbdbh",
       center: INITIAL_VIEW.center,
       zoom: INITIAL_VIEW.zoom,
+      ...(initialBounds ? { bounds, fitBoundsOptions: { padding: 80, maxZoom: 15 } } : {}),
       projection: "mercator"
     });
 
@@ -856,35 +888,6 @@ class ResetControl {
 
 map.addControl(new ResetControl(), "top-right");
 
-const bounds = new mapboxgl.LngLatBounds();
-let validCount = 0;
-
-const geojson = {
-  type: "FeatureCollection",
-  features: pubs
-    .filter(p => p.lat && p.lon)
-    .map((p, i) => {
-      const lat = parseFloat(p.lat);
-      const lon = parseFloat(p.lon);
-
-      if (isNaN(lat) || isNaN(lon)) return null;
-
-      validCount++;
-      bounds.extend([lon, lat]);
-
-      return {
-        type: "Feature",
-        id: `${p.name}-${i}`,
-        geometry: {
-          type: "Point",
-          coordinates: [lon, lat]
-        },
-        properties: p
-      };
-    })
-    .filter(Boolean)
-};
-
         const addPubLayer = () => {
       if (map.getSource('pubs')) return;
 
@@ -918,6 +921,7 @@ const geojson = {
   map.getCanvas().style.cursor = 'pointer';
 
   if (e.features.length > 0) {
+    if (hoveredId === e.features[0].id) return;
     if (hoveredId !== null) {
       map.setFeatureState(
         { source: 'pubs', id: hoveredId },
@@ -1032,7 +1036,7 @@ keepPopupInView(activePopup);
   });
 });
 
-      if (validCount > 1) {
+      if (!initialBounds && validCount > 1) {
         map.fitBounds(bounds, { padding: 80, maxZoom: 15 });
       }
     };
@@ -2491,26 +2495,31 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (!mapSection || !christmasBanner) return;
 
+  let promotionFrame = null;
+  function scheduleMapPromotions() {
+    if (promotionFrame !== null) return;
+    promotionFrame = requestAnimationFrame(() => {
+      promotionFrame = null;
+      updateMapPromotions();
+    });
+  }
+
   function updateMapPromotions() {
-    const mapRect = mapSection.getBoundingClientRect();
-    const header = document.getElementById("top-bar");
-    const headerBottom = header
-      ? header.getBoundingClientRect().bottom
-      : 0;
 
     // Desktop retains original map-based visibility.
     // Mobile: show both banners within the first 30% of scrollable page distance.
     // Scrolling back up restores them using the existing CSS fade transition.
     const isMobile = window.matchMedia("(max-width: 768px)").matches;
-    const scrollableHeight = Math.max(
-      0,
-      document.documentElement.scrollHeight - window.innerHeight
-    );
-    const mobileBannersVisible = scrollableHeight === 0 ||
-      window.scrollY <= scrollableHeight * 0.30;
-    const mapVisible = isMobile
-      ? mobileBannersVisible
-      : (mapRect.bottom > headerBottom && mapRect.top < window.innerHeight);
+    let mapVisible;
+    if (isMobile) {
+      const scrollableHeight = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      mapVisible = scrollableHeight === 0 || window.scrollY <= scrollableHeight * 0.30;
+    } else {
+      const mapRect = mapSection.getBoundingClientRect();
+      const header = document.getElementById("top-bar");
+      const headerBottom = header ? header.getBoundingClientRect().bottom : 0;
+      mapVisible = mapRect.bottom > headerBottom && mapRect.top < window.innerHeight;
+    }
 
     document.body.classList.toggle(
       "map-out-of-view",
@@ -2533,19 +2542,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.addEventListener(
     "scroll",
-    updateMapPromotions,
+    scheduleMapPromotions,
     { passive: true }
   );
 
   window.addEventListener(
     "resize",
-    updateMapPromotions,
+    scheduleMapPromotions,
     { passive: true }
   );
 
   // Respond automatically when the Radar appears or disappears.
   if (radarBanner && typeof MutationObserver !== "undefined") {
-    new MutationObserver(updateMapPromotions).observe(
+    new MutationObserver(scheduleMapPromotions).observe(
       radarBanner,
       {
         attributes: true,
