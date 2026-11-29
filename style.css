@@ -4732,6 +4732,10 @@ body.radar-not-visible .christmas-banner {
   flex: 0 0 7px;
 }
 .bar-price .fresh-dot.stale-dot, .verification-note .fresh-dot.stale-dot {
-  background: #999999;
+  background: #666666;
   box-shadow: none;
 }
+
+/* Verification price weights, without changing the dot footprint. */
+.bar-price { font-weight: 600; font-variant-numeric: tabular-nums; }
+.bar-price:has(> .stale-dot) { font-weight: 400; }
