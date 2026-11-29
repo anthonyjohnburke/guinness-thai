@@ -642,7 +642,7 @@ line-height: 1.25;
 .verification-note {
     margin-top: 14px;
     text-align: left;
-    font-size: 0.9em;
+    font-size: calc(0.9em - 1px);
     line-height: 1.5;
     color: rgba(255,255,255,.65);
 }
