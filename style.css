@@ -4832,3 +4832,26 @@ body.radar-not-visible .christmas-banner {
   }
   #price-chart .chart-key { display: none; }
 }
+
+/* Mobile chart controls: compact search, filters and single-line legend. */
+@media (max-width: 768px) {
+  #chart-controls, #chart-loading-controls { gap: 8px; margin-top: 16px; }
+  #chart-controls #chart-search { height: 40px; min-height: 40px; padding: 8px 12px; font-size: 16px; }
+  #chart-loading-controls .chart-loading-search { height: 40px; }
+  #chart-controls .chart-areas, #chart-loading-controls .chart-areas { gap: 6px; padding: 0 0 2px; }
+  #chart-controls .chart-areas button { font-size: 12px; padding: 6px 10px; min-height: 32px; }
+  #chart-loading-controls .chart-loading-pill { height: 32px; }
+  #chart-controls .chart-meta, #chart-loading-controls .chart-meta {
+    display: flex !important; flex-direction: row; flex-wrap: nowrap; align-items: center;
+    justify-content: space-between; width: 100%; min-width: 0; gap: 6px; margin: 0 0 4px;
+  }
+  #chart-controls #chart-count { font-size: clamp(10px, 2.8vw, 12px); white-space: nowrap; }
+  #chart-controls .chart-meta::after, #chart-loading-controls .chart-meta::after {
+    display: block; flex: 0 0 auto; content: 'LONGER BAR = BETTER VALUE';
+    color: #999; font-size: clamp(8px, 2.4vw, 11px); white-space: nowrap; text-align: right;
+  }
+  #intro #price-chart .chart-key { display: none !important; }
+  #intro .intro-col-wide > #mobile-load-map { margin: 16px 0; }
+}
+/* Keep the directory link neutral on all screen sizes. */
+#footer a { color: inherit; text-decoration: underline; }
