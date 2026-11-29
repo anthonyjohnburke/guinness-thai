@@ -4802,3 +4802,33 @@ body.radar-not-visible .christmas-banner {
   #top-stats .stat-number { font-size: 1.75rem; }
   .intro-heading { font-size: 1.75rem; }
 }
+
+/* Mobile: compact count and value legend on a single row. */
+@media (max-width: 768px) {
+  #chart-controls, #chart-loading-controls { row-gap: 8px; }
+  #chart-controls .chart-meta, #chart-loading-controls .chart-meta {
+    flex-wrap: nowrap;
+    gap: 6px;
+    white-space: nowrap;
+    margin: 0 0 10px;
+  }
+  #chart-count, #chart-loading-controls .chart-loading-count {
+    font-size: clamp(10px, 2.8vw, 12px);
+    line-height: 1.4;
+    flex-shrink: 0;
+  }
+  #chart-controls .chart-meta::after, #chart-loading-controls .chart-meta::after {
+    content: 'LONGER BAR = BETTER VALUE';
+    font-size: clamp(8px, 2.45vw, 11px);
+    line-height: 1.4;
+    letter-spacing: 0;
+    color: #d4af37;
+    white-space: nowrap;
+  }
+  #chart-loading-controls .chart-loading-count { font-size: 0; }
+  #chart-loading-controls .chart-loading-count::after {
+    content: 'Loading prices…';
+    font-size: clamp(10px, 2.8vw, 12px);
+  }
+  #price-chart .chart-key { display: none; }
+}
