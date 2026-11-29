@@ -4862,3 +4862,17 @@ body.radar-not-visible .christmas-banner {
     margin-top: 24px;
   }
 }
+
+/* Mobile map invitation: separate the chart from the map. */
+@media (max-width: 768px) {
+  #intro .mobile-chart-map-divider { margin: 32px 0; }
+  #intro .mobile-map-panel {
+    box-sizing: border-box; width: 100%; margin: 0 0 32px;
+    padding: 20px 16px; border: 1px solid #405b26;
+    border-radius: 12px; background: #12190d; text-align: center;
+  }
+  #intro .mobile-map-panel .intro-heading { margin: 0 0 10px; color: #fff; }
+  #intro .mobile-map-panel p { margin: 0 0 16px; color: #aaa; font-size: .875rem; line-height: 1.5; }
+  #intro .mobile-map-panel #mobile-load-map { width: 100%; max-width: none; margin: 0; }
+  #intro .mobile-map-panel:not(:has(#mobile-load-map)) { display: none; }
+}

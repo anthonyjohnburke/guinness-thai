@@ -604,6 +604,12 @@ Nobody asked for this. The world was carrying on perfectly well before another o
         const divider = document.createElement('hr');
         divider.className = 'mobile-chart-map-divider';
         loadMap.before(divider);
+        const panel = document.createElement('section');
+        panel.className = 'mobile-map-panel';
+        panel.setAttribute('aria-label', 'Explore the map');
+        panel.innerHTML = '<h2 class="intro-heading">Explore the map</h2><p>Discover Guinness pubs across Bangkok and find your nearest pint.</p>';
+        loadMap.before(panel);
+        panel.appendChild(loadMap);
       }
     }
   </script>
