@@ -590,6 +590,11 @@ Nobody asked for this. The world was carrying on perfectly well before another o
       const story = document.getElementById('mobile-story-section');
       const nearby = document.getElementById('mobile-nearby-section');
       if (story && nearby) nearby.before(story);
+      if (story) story.querySelector('.mobile-collapse-toggle').firstChild.textContent = 'About ';
+      if (nearby) nearby.querySelector('.mobile-collapse-toggle').firstChild.textContent = 'Explore nearby pubs ';
+      const faqSection = document.getElementById('mobile-faq-section');
+      const contact = document.getElementById('mobile-contact-section');
+      if (faqSection && contact) faqSection.before(contact);
       const faq = document.querySelector('#mobile-faq-section > .mobile-collapse-toggle');
       if (faq && faq.firstChild) faq.firstChild.textContent = 'FAQ ';
       const loadMap = document.getElementById('mobile-load-map');
@@ -604,9 +609,8 @@ Nobody asked for this. The world was carrying on perfectly well before another o
   </script>
   <footer id="footer">
     <div class="footer-inner">
-      <div class="mobile-collapse" id="mobile-footer-section">
-        <button type="button" class="mobile-collapse-toggle" aria-expanded="false" aria-controls="mobile-footer-content">Footer Information <span aria-hidden="true">+</span></button>
-        <div class="mobile-collapse-content" id="mobile-footer-content">
+      <div id="mobile-footer-section">
+        <div id="mobile-footer-content">
       <p>
         © 2026 Pints of Bangkok. An independent, community-led project. Prices and listings may change and accuracy is not guaranteed. Rankings reflect tracked pubs only. Guinness® is a registered trademark of Diageo. This site is not affiliated with Guinness, Diageo or any listed venue. <a href="/pubs.html" style="color: #d4af37;">Pub directory</a>.
       </p>

@@ -4767,3 +4767,24 @@ body.radar-not-visible .christmas-banner {
   #suggest-section > .mobile-collapse > .mobile-collapse-toggle span,
   .insight-strip > .mobile-collapse > .mobile-collapse-toggle span { flex: none; }
 }
+
+/* Mobile secondary controls V2: alternating thirds, single-line labels. */
+@media (max-width: 768px) {
+  #suggest-section { grid-template-columns: minmax(0,1fr) minmax(0,2fr); margin-top: 8px; }
+  .insight-strip { grid-template-columns: minmax(0,2fr) minmax(0,1fr); }
+  #suggest-section > .mobile-collapse > .mobile-collapse-toggle,
+  .insight-strip > .mobile-collapse > .mobile-collapse-toggle {
+    height: 48px; min-height: 48px; white-space: nowrap;
+    font-size: clamp(10px, 3.15vw, 14px); padding: 0 7px; gap: 4px;
+    box-sizing: border-box;
+  }
+  #suggest-section > .mobile-collapse > .mobile-collapse-toggle span,
+  .insight-strip > .mobile-collapse > .mobile-collapse-toggle span { font-size: 17px; }
+  #footer { border-top: 1px solid #333; padding-top: 14px; }
+  #mobile-footer-content p { font-size: 12px; line-height: 1.6; color: #999; text-align: left; margin: 0; }
+}
+@media (max-width: 360px) {
+  #suggest-section, .insight-strip { width: calc(100% - 40px); }
+  #suggest-section > .mobile-collapse > .mobile-collapse-toggle,
+  .insight-strip > .mobile-collapse > .mobile-collapse-toggle { font-size: 11px; padding-inline: 6px; }
+}
