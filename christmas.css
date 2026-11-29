@@ -875,7 +875,7 @@ body.christmas-body {
 .course-prices { display:grid; grid-template-columns:repeat(auto-fit,minmax(76px,1fr)); gap:12px; }
 .course-price { min-width:0; display:flex; flex-direction:column; gap:5px; }
 .course-price span { font-size:14px; color:#bbb; }
-.course-price strong { font:400 clamp(24px,2.2vw,34px)/1 'Open Sans',sans-serif; color:#fff; font-variant-numeric:tabular-nums; }
+.course-price strong { font:400 clamp(24px,2.2vw,34px)/1 'Bebas Neue',sans-serif; color:#fff; font-variant-numeric:tabular-nums; }
 .course-price.selected-course strong { font-weight:700; }
 .course-unit { font-size:14px; color:#aaa; margin:7px 0 14px; }
 @media(max-width:620px) { .christmas-courses { gap:7px; } .course-btn { flex:1 0 auto; } .course-price strong { font-size:30px; } }
@@ -887,5 +887,5 @@ body.christmas-body {
 .christmas-return-button:hover { background:#222; color:#fff; transform:none; }
 .christmas-return-button:focus-visible { outline:2px solid #d4af37; outline-offset:3px; }
 
-.course-price strong { font-size:clamp(18px,1.7vw,26px); white-space:nowrap; }
-@media(max-width:620px) { .course-price strong { font-size:22px; } }
+.course-price strong { font-size:clamp(26px,2.2vw,34px); white-space:nowrap; }
+@media(max-width:620px) { .course-price strong { font-size:30px; } }
