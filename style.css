@@ -4855,3 +4855,10 @@ body.radar-not-visible .christmas-banner {
 }
 /* Keep the directory link neutral on all screen sizes. */
 #footer a { color: inherit; text-decoration: underline; }
+
+/* Mobile: one button-height of breathing room below the area filters. */
+@media (max-width: 768px) {
+  #chart-controls .chart-meta, #chart-loading-controls .chart-meta {
+    margin-top: 24px;
+  }
+}
