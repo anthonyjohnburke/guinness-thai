@@ -914,3 +914,30 @@ body.christmas-body {
   .menu-actions a { min-height: 44px; box-sizing: border-box; }
   .christmas-empty, .christmas-loading { grid-column: 1 / -1; }
 }
+
+/* V6: compact mobile header, controls and cards */
+@media (max-width: 620px) {
+  .christmas-hero { padding: 32px 5px 22px; }
+  .christmas-hero .christmas-kicker { font-size: calc(.8rem - 1px); margin-bottom: 10px; }
+  .christmas-hero p { font-size: 14px; line-height: 1.5; }
+  .christmas-rule { margin-top: 20px; }
+  .christmas-toolbar { display:grid; grid-template-columns:44px minmax(0,1fr); gap:8px; align-items:center; padding:12px 0 8px; }
+  .christmas-count { min-width:0; overflow:hidden; }
+  .christmas-count > span:not(.count-circle) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .christmas-count .count-circle { width:44px; height:44px; flex:0 0 44px; box-sizing:border-box; border:1px solid #444; border-radius:6px; background:#151515; color:#9bd75a; font:700 14px 'Open Sans',sans-serif; }
+  .christmas-sort { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  .christmas-sort-label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .christmas-courses { margin-bottom:16px; }
+  .card-top { padding:16px 18px 14px; }
+  .card-location { padding-right:34px; margin-bottom:12px; }
+  .card-number { top:16px; }
+  .card-title-row { display:flex; align-items:flex-start; gap:12px; }
+  .card-name { font-size:calc(2.1rem + 4px); flex:1; min-width:0; }
+  .card-guinness { position:relative; flex:0 0 24px; width:24px; margin:5px 0 0; justify-content:center; }
+  .card-guinness .guinness-tick { width:20px; height:20px; flex-basis:20px; box-sizing:border-box; font-size:12px; }
+  .guinness-label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .card-guinness.show-guinness-label .guinness-label { position:absolute; z-index:2; top:26px; right:0; width:max-content; max-width:200px; height:auto; clip-path:none; padding:7px 9px; background:#222; border:1px solid #555; border-radius:4px; font-size:13px; }
+  .card-summary, .card-extra-options, .card-extra-separator { display:none; }
+  .card-meta:has(.card-extra-options:only-child) { display:none; }
+  .card-body { padding-top:14px; padding-bottom:16px; }
+}

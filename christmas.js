@@ -242,7 +242,7 @@ function render() {
 
   if (count) {
     count.innerHTML = `
-      <span class="count-circle">
+      <span class="count-circle" aria-label="${rows.length} venues currently listed">
         ${rows.length}
       </span>
       <span>
@@ -285,13 +285,13 @@ function render() {
           : '',
 
         r.price_options
-          ? esc(
+          ? '<span class="card-extra-options">' + esc(
               formatPriceText(r.price_options)
-            )
+            ) + '</span>'
           : ''
       ]
         .filter(Boolean)
-        .join(' · ');
+        .join('<span class="card-extra-separator"> · </span>');
 
 
       /* Pub name links to website / social media */
@@ -367,25 +367,27 @@ function render() {
   }
 </div>
 
+            <div class="card-title-row">
             <h2 class="card-name">
               ${pubName}
             </h2>
 
             ${String(r.guinness_draught || '').trim().toLowerCase() === 'yes'
   ? `
-    <div class="card-guinness">
+    <div class="card-guinness" title="Guinness on draught">
       <span class="guinness-tick" aria-hidden="true">✓</span>
-      Guinness on draught
+      <span class="guinness-label">Guinness on draught</span>
     </div>
   `
   : `
-    <div class="card-guinness card-guinness-unavailable">
+    <div class="card-guinness card-guinness-unavailable" title="${String(r.guinness_draught || '').trim().toLowerCase() === 'no' ? 'No Guinness on draught' : 'Guinness availability unconfirmed'}">
       <span class="guinness-tick" aria-hidden="true">${String(r.guinness_draught || '').trim().toLowerCase() === 'no' ? '×' : '?'}</span>
-      ${String(r.guinness_draught || '').trim().toLowerCase() === 'no' ? 'No Guinness on draught' : 'Guinness availability unconfirmed'}
+      <span class="guinness-label">${String(r.guinness_draught || '').trim().toLowerCase() === 'no' ? 'No Guinness on draught' : 'Guinness availability unconfirmed'}</span>
     </div>
   `
 }
 
+            </div>
            ${
   distanceLabel
     ? `
@@ -439,6 +441,11 @@ function render() {
       card.addEventListener(
         'click',
         (event) => {
+          const indicator = event.target.closest('.card-guinness');
+          if (indicator && window.matchMedia('(max-width: 620px)').matches) {
+            indicator.classList.toggle('show-guinness-label');
+            return;
+          }
           if (
             event.target.closest(
               '.card-pub-link'
