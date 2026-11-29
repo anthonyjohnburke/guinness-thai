@@ -378,7 +378,12 @@ function render() {
       Guinness on draught
     </div>
   `
-  : ''
+  : `
+    <div class="card-guinness card-guinness-unavailable">
+      <span class="guinness-tick" aria-hidden="true">${String(r.guinness_draught || '').trim().toLowerCase() === 'no' ? '×' : '?'}</span>
+      ${String(r.guinness_draught || '').trim().toLowerCase() === 'no' ? 'No Guinness on draught' : 'Guinness availability unconfirmed'}
+    </div>
+  `
 }
 
            ${
