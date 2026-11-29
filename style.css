@@ -4911,3 +4911,26 @@ body.radar-not-visible .christmas-banner {
   }
   #mobile-nearby-section #radius-select { color-scheme: dark; }
 }
+
+/* Mobile inner actions: centre labels and reveal the full About story. */
+@media (max-width: 768px) {
+  #mobile-barstool-section .contact-link,
+  #mobile-faq-section .contact-link,
+  #mobile-contact-section .contact-link,
+  #mobile-nearby-section #find-nearby-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px;
+    line-height: 1.25;
+  }
+  #mobile-story-section #featured-text.collapsed p:not(:first-of-type) {
+    display: block;
+  }
+  #mobile-story-section #toggle-featured-btn {
+    display: none;
+  }
+  #footer p, #mobile-footer-content p {
+    text-align: center;
+  }
+}
