@@ -4546,7 +4546,7 @@ body.radar-not-visible .christmas-banner {
   #top-stats .stat-card:nth-child(-n+3) { grid-column: auto; min-width: 0; }
   #intro > .pub-search-wrap, .pub-search-wrap { display: none !important; }
   #intro .intro-col-wide > #mobile-load-map {
-    width: 100%; max-width: none; margin: 12px 0 16px;
+    width: 100%; max-width: none; margin: 16px 0 16px;
   }
   #mobile-story-section > .mobile-collapse-toggle,
   #mobile-nearby-section > .mobile-collapse-toggle,
