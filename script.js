@@ -1431,7 +1431,7 @@ if (nearbyBtn) {
    <div class="bar-price"
      title="Verified ${formatDate(pub.last_updated)}">
   ฿${pub.price}
-  ${isFresh(pub.last_updated) ? '<span class="fresh-dot"></span>' : ''}
+  <span class="fresh-dot${isFresh(pub.last_updated) ? '' : ' stale-dot'}" aria-hidden="true"></span>
 </div>
   </div>
 `;

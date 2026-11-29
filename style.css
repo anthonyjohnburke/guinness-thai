@@ -4725,3 +4725,13 @@ body.radar-not-visible .christmas-banner {
  .hh-radar-sheet #hh-radar-results .hh-radar-row { column-gap:7px; grid-template-columns:16px minmax(0,1fr) max-content; }
  .hh-radar-sheet .radar-stat span { white-space:normal; text-align:center; }
 }
+
+/* Chart verification indicators: identical footprint for both states. */
+.bar-price .fresh-dot, .verification-note .fresh-dot {
+  background: #9bd75a;
+  flex: 0 0 7px;
+}
+.bar-price .fresh-dot.stale-dot, .verification-note .fresh-dot.stale-dot {
+  background: #999999;
+  box-shadow: none;
+}
