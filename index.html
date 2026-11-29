@@ -584,6 +584,24 @@ Nobody asked for this. The world was carrying on perfectly well before another o
   
 </div>
   
+  <script>
+    // Pair the secondary controls on mobile without changing desktop placement.
+    if (window.matchMedia('(max-width: 768px)').matches) {
+      const story = document.getElementById('mobile-story-section');
+      const nearby = document.getElementById('mobile-nearby-section');
+      if (story && nearby) nearby.before(story);
+      const faq = document.querySelector('#mobile-faq-section > .mobile-collapse-toggle');
+      if (faq && faq.firstChild) faq.firstChild.textContent = 'FAQ ';
+      const loadMap = document.getElementById('mobile-load-map');
+      const note = document.querySelector('.verification-note');
+      if (loadMap && note) {
+        loadMap.before(note);
+        const divider = document.createElement('hr');
+        divider.className = 'mobile-chart-map-divider';
+        loadMap.before(divider);
+      }
+    }
+  </script>
   <footer id="footer">
     <div class="footer-inner">
       <div class="mobile-collapse" id="mobile-footer-section">

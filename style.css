@@ -4739,3 +4739,32 @@ body.radar-not-visible .christmas-banner {
 /* Verification price weights, without changing the dot footprint. */
 .bar-price { font-weight: 600; font-variant-numeric: tabular-nums; }
 .bar-price:has(> .stale-dot) { font-weight: 400; }
+
+/* Mobile secondary controls: paired buttons and chart/map separation. */
+.mobile-chart-map-divider { display: none; }
+@media (max-width: 768px) {
+  .mobile-chart-map-divider {
+    display: block; width: 100%; border: 0; border-top: 1px solid #444;
+    margin: 16px 0 0;
+  }
+  #suggest-section, .insight-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px; align-items: stretch;
+  }
+  #suggest-section > #mobile-story-section {
+    width: 100%; position: static; transform: none; margin: 0; min-width: 0;
+  }
+  #mobile-barstool-section, .insight-strip > :not(.mobile-collapse),
+  #suggest-section > .mobile-collapse.is-open,
+  .insight-strip > .mobile-collapse.is-open { grid-column: 1 / -1; }
+  #mobile-faq-section, #mobile-contact-section { min-width: 0; }
+  #suggest-section > .mobile-collapse > .mobile-collapse-toggle,
+  .insight-strip > .mobile-collapse > .mobile-collapse-toggle {
+    min-height: 48px; padding: 8px 10px; gap: 6px;
+    font-size: .85rem; line-height: 1.25;
+  }
+  #suggest-section > .mobile-collapse:not(.is-open) > .mobile-collapse-toggle,
+  .insight-strip > .mobile-collapse:not(.is-open) > .mobile-collapse-toggle { height: 100%; }
+  #suggest-section > .mobile-collapse > .mobile-collapse-toggle span,
+  .insight-strip > .mobile-collapse > .mobile-collapse-toggle span { flex: none; }
+}
