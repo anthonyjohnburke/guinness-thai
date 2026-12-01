@@ -62,3 +62,17 @@
  .radar-page .hh-radar-sheet .radar-stat span {white-space:normal;text-align:center;}
  .radar-page .radar-card-top {min-height:0;}
 }
+
+/* V5: mobile-only refinements. */
+.radar-page .radar-mobile-break,.radar-page .hh-radar-sheet .radar-stat .radar-stat-short {display:none;}
+@media(max-width:620px){
+ .radar-page .site-nav a,.radar-page .site-nav .nav-coming {font-size:clamp(11px,calc(3.4vw - 1px),14px);}
+ .radar-page .hh-radar-header h1 {padding-top:30px;font-size:clamp(2.4rem,10vw,3.25rem);margin-bottom:16px;}
+ .radar-page .radar-mobile-break {display:block;}
+ .radar-page .hh-radar-sheet .hh-radar-header p {font-size:13px;line-height:1.5;margin-bottom:20px;}
+ .radar-page .hh-radar-sheet .radar-stat {justify-content:flex-start;align-items:center;gap:6px;}
+ .radar-page .hh-radar-sheet .radar-stat .radar-stat-long {display:none;}
+ .radar-page .hh-radar-sheet .radar-stat .radar-stat-short {display:inline;white-space:nowrap;}
+ .radar-page .radar-location {flex-direction:column;align-items:stretch;text-align:center;gap:8px;}
+ .radar-page .radar-location button {width:100%;box-sizing:border-box;}
+}

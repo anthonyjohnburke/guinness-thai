@@ -216,8 +216,8 @@ happyDurationMs: times.end - times.start
 if (summaryEl) {
   summaryEl.innerHTML = `
     <div class="radar-stat radar-stat-live"><strong>${liveCount}</strong><span>Live now</span></div>
-    <div class="radar-stat"><strong>${startingSoonCount}</strong><span>Starting in less than 1 hour</span></div>
-    <div class="radar-stat radar-stat-ending"><strong>${endingSoonCount}</strong><span>Ending in less than 1 hour</span></div>
+    <div class="radar-stat"><strong>${startingSoonCount}</strong><span><span class="radar-stat-long">Starting in less than 1 hour</span><span class="radar-stat-short">Starting &lt;1 hr</span></span></div>
+    <div class="radar-stat radar-stat-ending"><strong>${endingSoonCount}</strong><span><span class="radar-stat-long">Ending in less than 1 hour</span><span class="radar-stat-short">Ending &lt;1 hr</span></span></div>
   `;
 }
 
