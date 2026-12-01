@@ -1,1 +1,168 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Guinness Happy Hour Radar | Pints of Bangkok</title>
+
+  <meta
+    name="description"
+    content="Find live and upcoming Guinness happy hour deals in Bangkok. Compare prices, savings, times and nearby pubs."
+  >
+
+  <link rel="canonical" href="https://www.guinnessthailand.com/happy-hour/">
+
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Open+Sans:wght@400;600;700&display=swap"
+  >
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../happy-hour.css">
+
+  <meta name="robots" content="index, follow">
+
+  <meta
+    property="og:title"
+    content="Guinness Happy Hour Radar | Pints of Bangkok"
+  >
+
+  <meta
+    property="og:description"
+    content="Find live and upcoming Guinness happy hour deals in Bangkok."
+  >
+
+  <meta
+    property="og:url"
+    content="https://www.guinnessthailand.com/happy-hour/"
+  >
+
+  <meta property="og:type" content="website">
+
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="
+      default-src 'self';
+      script-src 'self' 'unsafe-inline' https://www.googletagmanager.com;
+      style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+      font-src 'self' https://fonts.gstatic.com;
+      img-src 'self' data: https:;
+      connect-src 'self' https://opensheet.elk.sh https://www.google-analytics.com;
+      object-src 'none';
+      base-uri 'self';
+      frame-ancestors 'none';
+      upgrade-insecure-requests;
+    "
+  >
+
+  <script
+    async
+    src="https://www.googletagmanager.com/gtag/js?id=G-8BP0BPQ5GP"
+  ></script>
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+
+    gtag('js', new Date());
+    gtag('config', 'G-8BP0BPQ5GP');
+  </script>
+</head>
+
+
+<body class="site-nav-body radar-page"><div class="page-wrap">
+    <div id="top-bar">
+
+      <div class="top-logo">
+        <a href="../" aria-label="Pints of Bangkok home">
+          <img
+            src="../pint-glass-logo-new.svg"
+            alt="Pints of Bangkok logo"
+            id="logo"
+          >
+        </a>
+      </div>
+
+      <nav class="site-nav" aria-label="Main navigation">
+    <a href="/">Bangkok</a>
+    <span class="nav-coming" aria-disabled="true" title="Coming soon">Pattaya</span>
+    <a href="/happy-hour/" aria-current="page">Happy Hour</a>
+    <a href="/christmas/">Christmas</a>
+  </nav>
+
+      <a
+        href="https://www.instagram.com/pintsofbangkok/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="instagram-link"
+        aria-label="Follow Pints of Bangkok on Instagram"
+      >
+        <img
+          src="../Instagram_Glyph_White.svg"
+          alt="Pints of Bangkok Instagram"
+        >
+      </a>
+
+    </div>
+<main class="hh-radar-sheet radar-page-content"><div class="hh-radar-header">
+  <div>
+    <h1>Guinness Happy Hour Radar</h1>
+    <p>Live, starting soon and ending soon. Sorted by distance when location is allowed.</p>
+    <div id="hh-radar-summary" aria-live="polite" class="hh-radar-summary"></div>
+  </div>
+</div>
+
+<div class="radar-location"><button type="button" id="radar-location">Use my location</button><span id="radar-location-status" role="status">Without location, Nearest sorts by price.</span></div>
+<div class="hh-radar-tabs" id="hh-radar-sort-tabs">
+  <button class="active" type="button" data-sort="nearest">Nearest</button>
+  <button type="button" data-sort="cheapest">Cheapest</button>
+  <button type="button" data-sort="ending">Ending Soon</button>
+  <button type="button" data-sort="longest">Most Time Left</button>
+</div>
+
+    <div class="hh-radar-table">
+      <div class="hh-radar-row hh-radar-table-head">
+        <span>#</span>
+        <span>Pub</span>
+        <span>Price</span>
+        <span>Status</span>
+        <span>Distance</span>
+      </div>
+
+      <div id="hh-radar-results" aria-live="polite">
+        <div class="hh-radar-empty">
+          Loading happy hours…
+        </div>
+      </div>
+    </div>
+
+  <div class="hh-radar-note">
+    <p class="hh-radar-copy">
+      We track Guinness happy hour deals across Bangkok, including Sukhumvit, Silom, Sathorn and Thonglor. Discover live Guinness happy hours and find the cheapest pint of Guinness in Bangkok today.
+      Times are local Bangkok time. Happy hour details may change, so please check with the pub.
+    </p>
+</div>
+</main>
+    <footer id="footer">
+
+      <div class="footer-inner">
+
+        <p>
+        © 2026 Pints of Bangkok. An independent, community-led project. Prices and listings may change and accuracy is not guaranteed. Rankings reflect tracked pubs only. Guinness® is a registered trademark of Diageo. This site is not affiliated with Guinness, Diageo or any listed venue. <a href="/pubs.html">Pub directory</a>.
+      </p>
+
+      </div>
+
+    </footer>
+</div><script src="../happy-hour.js" defer></script></body></html>
