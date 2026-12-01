@@ -125,7 +125,7 @@
   
 </head>
 
-<body>
+<body class="site-nav-body">
 <div class="page-wrap">
 
   <div id="top-bar">
@@ -133,10 +133,12 @@
     <img src="pint-glass-logo-new.svg" alt="Pints of Bangkok logo" id="logo">
   </div>
 
-  <div id="did-you-know-top">
-    <div class="did-you-know-title">Did you know?</div>
-    <div id="did-you-know-text">Tracking Bangkok’s Guinness prices, one pint at a time.</div>
-  </div>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="/" aria-current="page">Bangkok</a>
+    <span class="nav-coming" aria-disabled="true" title="Coming soon">Pattaya</span>
+    <button type="button" id="nav-radar" aria-controls="hh-radar-panel" aria-expanded="false">Happy Hour</button>
+    <a href="/christmas/">Christmas</a>
+  </nav>
 
   <a href="https://www.instagram.com/pintsofbangkok/"
    target="_blank"

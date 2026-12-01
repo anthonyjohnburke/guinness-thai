@@ -4934,3 +4934,21 @@ body.radar-not-visible .christmas-banner {
     text-align: center;
   }
 }
+
+
+/* Navigation V1 — homepage and Christmas only */
+.site-nav { display:flex; align-items:center; justify-content:center; gap:clamp(18px,3vw,42px); margin-left:auto; }
+.site-nav a, .site-nav button, .site-nav .nav-coming { font:600 15px/1.4 'Open Sans',sans-serif; color:#171717; white-space:nowrap; text-decoration:none; padding:8px 0; border:0; border-bottom:1px solid transparent; background:none; border-radius:0; }
+.site-nav button { cursor:pointer; }
+.site-nav a:hover, .site-nav button:hover, .site-nav [aria-current="page"] { border-bottom-color:#171717; }
+.site-nav .nav-coming { color:#777; cursor:default; }
+.site-nav a:focus-visible, .site-nav button:focus-visible { outline:2px solid #555; outline-offset:3px; }
+@media (max-width: 900px) {
+  body.site-nav-body, body.christmas-body.site-nav-body { padding-top:140px; }
+  .site-nav-body #top-bar, .site-nav-body #top-bar.is-scrolled { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:0; padding:10px 16px 0; }
+  .site-nav-body #top-bar #logo { height:68px; }
+  .site-nav-body #top-bar.is-scrolled #logo { height:52px; }
+  .site-nav-body #top-bar .instagram-link { grid-column:2; grid-row:1; margin:0; }
+  .site-nav { grid-column:1/-1; grid-row:2; margin:8px 0 0; width:100%; border-top:1px solid #ddd; justify-content:space-between; gap:4px; }
+  .site-nav a, .site-nav button, .site-nav .nav-coming { font-size:clamp(12px,3.4vw,15px); padding:9px 0; }
+}

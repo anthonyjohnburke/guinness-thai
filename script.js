@@ -2052,7 +2052,10 @@ function initHappyHourRadarShell() {
 
   if (!banner || !panel) return;
 
+  const navBtn = document.getElementById("nav-radar");
   function openRadar() {
+  panel.setAttribute("aria-hidden", "false");
+  navBtn?.setAttribute("aria-expanded", "true");
   panel.classList.add("is-open");
   document.body.style.overflow = "hidden";
 
@@ -2079,11 +2082,15 @@ function initHappyHourRadarShell() {
 }
 
   function closeRadar() {
+    panel.setAttribute("aria-hidden", "true");
+    navBtn?.setAttribute("aria-expanded", "false");
     panel.classList.remove("is-open");
     document.body.style.overflow = "";
   }
 
   openBtn?.addEventListener("click", openRadar);
+  navBtn?.addEventListener("click", openRadar);
+  if (new URLSearchParams(location.search).get("radar") === "1") openRadar();
   closeBtn?.addEventListener("click", closeRadar);
   backdrop?.addEventListener("click", closeRadar);
 }
