@@ -118,20 +118,21 @@
 <main class="hh-radar-sheet radar-page-content"><div class="hh-radar-header">
   <div>
     <h1>Guinness Happy Hour Radar</h1>
-    <p>Find live and upcoming Guinness happy hour deals across Bangkok.</p>
+    <p>Find live and upcoming Guinness happy hour deals across Bangkok. Compare prices, see how much time is left and discover the best deals near you.</p>
     <div id="hh-radar-summary" aria-live="polite" class="hh-radar-summary"></div>
   </div>
 </div>
 
-<div class="radar-location"><button type="button" id="radar-location">Use my location</button><span id="radar-location-status" role="status">Without location, Nearest sorts by price.</span></div>
+<div class="radar-location"><button type="button" id="radar-location">Use my location</button><span id="radar-location-status" role="status">Enable location to find your nearest deal.</span></div>
 <div class="hh-radar-tabs" id="hh-radar-sort-tabs">
-  <button class="active" type="button" data-sort="nearest">Nearest</button>
-  <button type="button" data-sort="cheapest">Cheapest</button>
+  <button type="button" data-sort="nearest" disabled>Nearest</button>
+  <button class="active" type="button" data-sort="cheapest">Price: low to high</button>
   <button type="button" data-sort="ending">Ending Soon</button>
   <button type="button" data-sort="longest">Most Time Left</button>
 </div>
 
     <div class="radar-card-section">
+      <div class="radar-grid-caption"><span id="radar-deal-count"></span><span id="radar-sort-description">Price: low to high</span></div>
       <div id="hh-radar-results" aria-live="polite">
         <div class="hh-radar-empty">
           Loading happy hours…
