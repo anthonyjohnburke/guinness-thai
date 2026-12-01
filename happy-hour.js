@@ -266,82 +266,18 @@ function sortHappyHours(list) {
 function renderHappyHours() {
   const sortedHappyHours = sortHappyHours(happyHours);
 
-  resultsEl.innerHTML = sortedHappyHours.length ? sortedHappyHours.map((pub, index) => `
-
-    <div
-  class="hh-radar-row"
-  data-pub="${escapeHTML(pub.name)}"
->
-      <span>${index + 1}</span>
-     <span>
-  <div class="radar-pub-name">
-    ${escapeHTML(pub.name)}
-  </div>
-
-  <div class="radar-pub-meta">
-    ${escapeHTML(pub.area || "")}
-    ${
-      pub.google_maps_link
-        ? ` • <a
-              href="${escapeHTML(sanitizeURL(pub.google_maps_link))}"
-              target="_blank" rel="noopener noreferrer"
-              class="radar-map-link"
-            >View map</a>`
-        : ""
-    }
-  </div>
-</span>
-
-<span>
-  <div class="radar-price">
-    ฿${escapeHTML(pub.price)}
-  </div>
-
-<div class="radar-saving radar-saving-desktop">
-  Original: ฿${escapeHTML(pub.originalPrice)} • Save ฿${pub.saving}
-</div>
-
-<div class="radar-saving radar-saving-mobile">
-  Save ฿${pub.saving} (${pub.savingPct}%)
-</div>
-
-</span>
-
-  <span class="radar-status-cell">
-  ${
-    pub.status === "Ending Soon"
-      ? `<div class="radar-status-ending">Ending Soon</div>`
-      : pub.status === "Live"
-      ? `<div class="radar-status-live">Live</div>`
-      : `<div class="radar-status-starting">Starting Soon</div>`
-  }
-
-  <div class="radar-status-text">
-    ${escapeHTML(pub.statusText)}
-  </div>
-
-<div class="radar-mobile-status-line">
-  <strong>${escapeHTML(pub.status)}</strong>
-  <span>•</span>
-  <span>${escapeHTML(pub.statusShortText)}</span>
-
-  ${
-    Number.isFinite(pub.distance)
-? `<span class="radar-mobile-distance">• ${pub.distance.toFixed(1)} km away</span>`      : ""
-  }
-</div>
-</span>
-
-
-      <span>
-  ${
-    pub.distance != null
-  ? `${pub.distance.toFixed(1)} km`
-  : "Distance unavailable"
-  }
-</span>
-    </div>
-  `).join("") : `<p class="hh-radar-empty">No matching live or upcoming deals right now. Check back later or explore the main tracker.</p>`;
+  resultsEl.innerHTML = sortedHappyHours.length ? sortedHappyHours.map(pub => {
+    const live = pub.status !== "Starting Soon";
+    const tone = pub.status === "Ending Soon" ? "ending" : live ? "live" : "starting";
+    const progress = live && pub.happyDurationMs > 0 ? Math.max(0, Math.min(100, 100 * pub.remainingMs / pub.happyDurationMs)) : null;
+    const map = sanitizeURL(pub.google_maps_link);
+    return `<article class="radar-card radar-card-${tone}">
+      <div class="radar-card-top"><div class="radar-card-identity"><h2>${escapeHTML(pub.name)}</h2><div class="radar-card-meta">${escapeHTML(pub.area || "")}${Number.isFinite(pub.distance) ? `${pub.area ? " · " : ""}${pub.distance.toFixed(1)} km` : ""}</div></div><div class="radar-card-price">฿${escapeHTML(pub.price)}</div></div>
+      <div class="radar-card-saving">${Number(pub.originalPrice) > 0 ? `<span>Regular ฿${escapeHTML(pub.originalPrice)}</span>${pub.saving > 0 ? `<span>Save ฿${pub.saving} (${pub.savingPct}%)</span>` : ""}` : "<span>Happy hour price</span>"}</div>
+      <div class="radar-card-bottom"><div><div class="radar-card-status">${live && tone === "live" ? "Live now" : escapeHTML(pub.status)}</div><div class="radar-card-time">${escapeHTML(pub.statusText)}</div></div>${map ? `<a href="${escapeHTML(map)}" target="_blank" rel="noopener noreferrer">View map</a>` : ""}</div>
+      ${progress !== null ? `<div class="radar-card-track" role="progressbar" aria-label="Happy hour time remaining" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(progress)}"><div style="width:${progress}%"></div></div>` : `<div class="radar-card-track radar-card-track-inactive" aria-hidden="true"></div>`}
+    </article>`;
+  }).join("") : `<p class="hh-radar-empty">No matching live or upcoming deals right now. Check back later or explore the main tracker.</p>`;
 }
 
 renderHappyHours();

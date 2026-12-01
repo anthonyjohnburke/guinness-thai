@@ -7,3 +7,30 @@
 .radar-page .hh-radar-handle {display:none;}
 .radar-page #footer {text-align:center;}
 @media(max-width:768px){.radar-page .radar-page-content.hh-radar-sheet{padding:0 12px;margin:12px auto 28px;} .radar-page .radar-location{gap:8px;} .radar-page .hh-radar-row {cursor:default;}}
+
+/* Dedicated Radar page: editorial hero and responsive deal grid. */
+.radar-page .hh-radar-header {text-align:center; margin-bottom:22px;}
+.radar-page .hh-radar-header h1 {font-size:clamp(3rem,7vw,5.8rem);font-weight:400;line-height:.94;letter-spacing:.015em;max-width:1000px;margin:0 auto 18px;text-align:center;}
+.radar-page .hh-radar-sheet .hh-radar-header p {text-align:center;margin:0 auto 28px;max-width:1000px;}
+.radar-page .radar-page-content.hh-radar-sheet {margin-top:42px;}
+.radar-page #hh-radar-results {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-height:none;overflow:visible;}
+.radar-page .radar-card {display:flex;flex-direction:column;gap:14px;min-width:0;padding:20px;background:#101010;border:1px solid #303030;border-radius:5px;box-sizing:border-box;}
+.radar-card-top {display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
+.radar-card-identity {min-width:0;}
+.radar-page .radar-card h2 {font-family:'Open Sans',sans-serif;font-size:22px;font-weight:600;line-height:1.25;color:#fff;margin:0 0 5px;overflow-wrap:anywhere;text-align:left;}
+.radar-card-price {font-family:'Bebas Neue',sans-serif;font-size:36px;line-height:1;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.radar-card-meta,.radar-card-saving,.radar-card-time {font-size:14px;line-height:1.45;color:#bdbdbd;}
+.radar-card-saving {display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;}
+.radar-card-bottom {margin-top:auto;border-top:1px solid #333;padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;}
+.radar-card-bottom a {color:#d4af37;font-size:13px;white-space:nowrap;padding:10px 0;}
+.radar-card-status {font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#9bd75a;margin-bottom:4px;}
+.radar-card-ending .radar-card-status {color:#d4af37;}
+.radar-card-starting .radar-card-status {color:#fff;}
+.radar-card-track {height:3px;background:#303030;overflow:hidden;border-radius:2px;}
+.radar-card-track div {height:100%;background:#9bd75a;}
+.radar-card-ending .radar-card-track div {background:#d4af37;}
+.radar-card-track-inactive {visibility:hidden;}
+.radar-page #hh-radar-results > .hh-radar-empty {grid-column:1/-1;}
+.radar-page .hh-radar-note {margin-top:24px;}
+@media(max-width:1100px){.radar-page #hh-radar-results {grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:620px){.radar-page .radar-page-content.hh-radar-sheet {margin-top:30px;}.radar-page .hh-radar-header h1 {font-size:3.25rem;}.radar-page #hh-radar-results {grid-template-columns:minmax(0,1fr);gap:10px;}.radar-page .radar-card {padding:16px;gap:10px;}.radar-page .radar-card h2 {font-size:20px;}.radar-card-price {font-size:32px;}.radar-page .hh-radar-sheet .radar-stat span {font-size:12px;white-space:normal;}}
