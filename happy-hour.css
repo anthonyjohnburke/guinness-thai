@@ -1,0 +1,9 @@
+
+.radar-page .radar-page-content.hh-radar-sheet {position:static; transform:none; width:100%; max-width:1100px; max-height:none; overflow:visible; margin:24px auto 40px; padding:0 20px; box-sizing:border-box; border:0; border-radius:0; background:transparent; box-shadow:none;}
+.radar-page h1 {font-family:'Bebas Neue',sans-serif; font-size:clamp(32px,5vw,54px); line-height:1.1; margin:0 0 12px; color:#fff;}
+.radar-page .hh-radar-tabs button.active {background:#151515;color:#d4af37;border-color:#d4af37;font-weight:700;}
+.radar-location {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px;font-size:13px;color:#aaa;}
+.radar-location button {background:#12190e;border:1px solid #587b32;color:#fff;border-radius:6px;padding:10px 14px;min-height:44px;cursor:pointer;font:inherit;}
+.radar-page .hh-radar-handle {display:none;}
+.radar-page #footer {text-align:center;}
+@media(max-width:768px){.radar-page .radar-page-content.hh-radar-sheet{padding:0 12px;margin:12px auto 28px;} .radar-page .radar-location{gap:8px;} .radar-page .hh-radar-row {cursor:default;}}

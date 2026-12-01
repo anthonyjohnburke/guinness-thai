@@ -136,7 +136,7 @@
   <nav class="site-nav" aria-label="Main navigation">
     <a href="/" aria-current="page">Bangkok</a>
     <span class="nav-coming" aria-disabled="true" title="Coming soon">Pattaya</span>
-    <button type="button" id="nav-radar" aria-controls="hh-radar-panel" aria-expanded="false">Happy Hour</button>
+    <a href="/happy-hour/">Happy Hour</a>
     <a href="/christmas/">Christmas</a>
   </nav>
 
@@ -289,6 +289,7 @@
         The best happy hour Guinness deals we’ve found in Bangkok so far. We salute you, fine establishments.
       </p>
       <div id="happy-list"></div>
+      <p><a class="radar-page-link" href="/happy-hour/">Explore Happy Hour Radar →</a></p>
       <button class="mobile-list-toggle" data-target="happy-list" type="button" aria-expanded="false">Show Happy Hour Deals</button>
     </div>
 
@@ -382,82 +383,6 @@
   
   <div id="tooltip" class="tooltip"></div>
   
-  <div class="floating-banner-group">
-  <!-- Happy Hour Radar -->
-<div id="hh-radar-banner" class="hh-radar-banner is-hidden">
- <button id="hh-radar-open" class="hh-radar-open" type="button">
-  <span>
-    <strong id="hh-radar-title">Guinness Happy Hours</strong>
-    <small>Tap to see deals near you</small>
-  </span>
-  <span class="hh-radar-arrow">→</span>
-</button>
-</div>
-
- <!-- Christmas dinners guide -->
- <div id="christmas-banner" class="christmas-banner">
-   <a class="christmas-banner-link" href="/christmas/" aria-label="Explore Christmas dinners in Bangkok">
-     <span class="christmas-banner-copy">
-       <strong>Christmas dinners in Bangkok are here!</strong>
-       <small>Compare pub menus, prices &amp; booking details</small>
-     </span>
-     <span class="christmas-banner-arrow" aria-hidden="true">→</span>
-   </a>
- </div>
-</div> <!-- End floating-banner-group -->
-<div id="hh-radar-panel" class="hh-radar-panel" aria-hidden="true">
-  <div class="hh-radar-backdrop" id="hh-radar-backdrop"></div>
-
-  <div class="hh-radar-sheet">
-    <button
-      id="hh-radar-close"
-      class="hh-radar-close"
-      type="button"
-      aria-label="Close Happy Hour Radar">
-      ×
-    </button>
-  <div class="hh-radar-handle"></div>
-
-    <div class="hh-radar-header">
-  <div>
-    <h2>Guinness Happy Hour Radar</h2>
-    <p>Live, starting soon and ending soon. Sorted by distance when location is allowed.</p>
-    <div id="hh-radar-summary" class="hh-radar-summary"></div>
-  </div>
-</div>
-
-<div class="hh-radar-tabs" id="hh-radar-sort-tabs">
-  <button class="active" type="button" data-sort="nearest">Nearest</button>
-  <button type="button" data-sort="cheapest">Cheapest</button>
-  <button type="button" data-sort="ending">Ending Soon</button>
-  <button type="button" data-sort="longest">Most Time Left</button>
-</div>
-
-    <div class="hh-radar-table">
-      <div class="hh-radar-row hh-radar-table-head">
-        <span>#</span>
-        <span>Pub</span>
-        <span>Price</span>
-        <span>Status</span>
-        <span>Distance</span>
-      </div>
-
-      <div id="hh-radar-results">
-        <div class="hh-radar-empty">
-          Loading happy hours…
-        </div>
-      </div>
-    </div>
-
-  <div class="hh-radar-note">
-    <p class="hh-radar-copy">
-      We track Guinness happy hour deals across Bangkok, including Sukhumvit, Silom, Sathorn and Thonglor. Discover live Guinness happy hours and find the cheapest pint of Guinness in Bangkok today.
-      Times are local Bangkok time. Happy hour details may change, so please check with the pub.
-    </p>
-</div>
-</div>
-</div>
-
    <div id="suggest-section">
 
  <div class="nearby-col mobile-collapse" id="mobile-nearby-section">
