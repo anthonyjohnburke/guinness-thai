@@ -45,7 +45,7 @@ const titleEl = document.getElementById("hh-radar-title");
 const subtitleEl = document.querySelector("#hh-radar-open small");
 const sortTabs = document.getElementById("hh-radar-sort-tabs");
 const summaryEl = document.getElementById("hh-radar-summary");
-let radarSort = window.hhRadarSort || "nearest";
+let radarSort = window.hhRadarSort || (window.userLocation ? "nearest" : "cheapest");
 
 if (!resultsEl) return;
 
@@ -216,8 +216,8 @@ happyDurationMs: times.end - times.start
 if (summaryEl) {
   summaryEl.innerHTML = `
     <div class="radar-stat radar-stat-live"><strong>${liveCount}</strong><span>Live now</span></div>
-    <div class="radar-stat"><strong>${startingSoonCount}</strong><span>Starting &lt;1h</span></div>
-    <div class="radar-stat radar-stat-ending"><strong>${endingSoonCount}</strong><span>Ending &lt;1h</span></div>
+    <div class="radar-stat"><strong>${startingSoonCount}</strong><span>Starting in less than 1 hour</span></div>
+    <div class="radar-stat radar-stat-ending"><strong>${endingSoonCount}</strong><span>Ending in less than 1 hour</span></div>
   `;
 }
 
@@ -265,6 +265,8 @@ function sortHappyHours(list) {
 
 function renderHappyHours() {
   const sortedHappyHours = sortHappyHours(happyHours);
+  document.getElementById("radar-deal-count").textContent = `${sortedHappyHours.length} happy hour ${sortedHappyHours.length === 1 ? "deal" : "deals"}`;
+  document.getElementById("radar-sort-description").textContent = ({nearest:"Distance: nearest first", cheapest:"Price: low to high", ending:"Time left: shortest first", longest:"Time left: longest first"})[radarSort];
 
   resultsEl.innerHTML = sortedHappyHours.length ? sortedHappyHours.map(pub => {
     const live = pub.status !== "Starting Soon";
@@ -285,6 +287,8 @@ renderHappyHours();
 if (sortTabs) {
   sortTabs.querySelectorAll("button").forEach(button => {
 
+    button.disabled = button.dataset.sort === "nearest" && !window.userLocation;
+    button.setAttribute("aria-pressed", String(button.dataset.sort === radarSort));
     button.classList.toggle(
       "active",
       button.dataset.sort === radarSort
@@ -295,9 +299,10 @@ if (sortTabs) {
       window.hhRadarSort = radarSort;
 
       sortTabs.querySelectorAll("button")
-        .forEach(btn => btn.classList.remove("active"));
+        .forEach(btn => {btn.classList.remove("active"); btn.setAttribute("aria-pressed", "false");});
 
       button.classList.add("active");
+      button.setAttribute("aria-pressed", "true");
 
       renderHappyHours();
     };
@@ -315,5 +320,5 @@ document.getElementById('radar-location').onclick = () => {
  const status = document.getElementById('radar-location-status');
  if (!navigator.geolocation) {status.textContent = 'Location unavailable.'; return;}
  status.textContent = 'Finding your location…';
- navigator.geolocation.getCurrentPosition(p => {window.userLocation = {lat:p.coords.latitude,lon:p.coords.longitude}; status.textContent = 'Location enabled.'; refreshRadar();}, () => {status.textContent = 'Location unavailable. You can still sort by price.';}, {timeout:10000});
+ navigator.geolocation.getCurrentPosition(p => {window.userLocation = {lat:p.coords.latitude,lon:p.coords.longitude}; status.textContent = 'Location enabled.'; window.hhRadarSort = 'nearest'; refreshRadar();}, () => {status.textContent = 'Location unavailable. You can still sort by price.';}, {timeout:10000});
 };
