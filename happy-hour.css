@@ -81,7 +81,7 @@
 
 @media(max-width:620px){}
 
-/* Shared 24-hour Bangkok schedule scale. */
+/* Shared 06:00–24:00 Bangkok schedule scale. */
 .radar-page .radar-timeline {display:block;width:100%;height:auto;overflow:visible;font-family:"Open Sans",sans-serif;font-size:11px;}
 .radar-timeline-window {fill:#9bd75a;}
 .radar-card-ending .radar-timeline-window {fill:#d4af37;}
