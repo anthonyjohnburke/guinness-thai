@@ -941,3 +941,7 @@ body.christmas-body {
   .card-meta { display:none; }
   .card-body { padding-top:14px; padding-bottom:16px; }
 }
+
+/* Shared page introduction typography */
+.christmas-hero p {font-family: "Open Sans", sans-serif; font-size:1rem; font-weight:400; color:#b3b3b3; line-height:1.7;}
+@media(max-width:620px){.christmas-hero p {font-size:14px;line-height:1.5;}}
