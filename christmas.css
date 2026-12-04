@@ -26,10 +26,7 @@ body.christmas-body {
    HERO
    ========================================================= */
 
-.christmas-hero {
-  text-align: center;
-  padding: 64px 20px 36px;
-}
+
 
 .christmas-kicker {
   font-size: 0.8rem;
@@ -40,23 +37,9 @@ body.christmas-body {
   margin-bottom: 12px;
 }
 
-.christmas-hero h1 {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: clamp(3rem, 7vw, 5.8rem);
-  font-weight: 400;
-  line-height: 0.94;
-  letter-spacing: 0.015em;
-  margin: 0 auto 18px;
-  max-width: 1000px;
-}
 
-.christmas-hero p {
-  max-width: 1000px;
-  margin: 0 auto;
-  color: rgba(255, 255, 255, 0.68);
-  font-size: 1rem;
-  line-height: 1.7;
-}
+
+
 
 .christmas-rule {
   width: 84px;
@@ -124,7 +107,7 @@ body.christmas-body {
   color: rgba(255, 255, 255, 0.72);
   border-radius: 999px;
   padding: 8px 15px;
-  font: 600 0.9rem 'Open Sans', sans-serif;
+  font: 600 0.9rem "Open Sans", sans-serif;
   cursor: pointer;
 }
 
@@ -196,7 +179,7 @@ body.christmas-body {
   top: 19px;
   right: 20px;
 
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: "Bebas Neue", sans-serif;
   font-size: 1.3rem;
   font-weight: 400;
   line-height: 1;
@@ -215,7 +198,7 @@ body.christmas-body {
 }
 
 .card-name {
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: "Bebas Neue", sans-serif;
   font-size: 2.1rem;
   line-height: 1;
   margin: 0 0 8px;
@@ -281,7 +264,7 @@ body.christmas-body {
 }
 
 .card-price {
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: "Bebas Neue", sans-serif;
   font-size: 2.5rem;
   line-height: 1;
   color: #fff;
@@ -289,7 +272,7 @@ body.christmas-body {
 }
 
 .card-price small {
-  font-family: 'Open Sans', sans-serif;
+  font-family: "Open Sans", sans-serif;
   font-size: 0.8rem;
   font-weight: 500;
   color: rgba(255, 255, 255, 0.65);
@@ -369,7 +352,7 @@ body.christmas-body {
   background: #9bd75a;
   color: #111;
 
-  font-family: 'Open Sans', sans-serif;
+  font-family: "Open Sans", sans-serif;
   font-size: 0.84rem;
   font-weight: 700;
   line-height: 1.4;
@@ -574,7 +557,7 @@ body.christmas-body {
 }
 
 .menu-info h2 {
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: "Bebas Neue", sans-serif;
 
   font-size: 1.65rem;
   font-weight: 400;
@@ -674,13 +657,9 @@ body.christmas-body {
 
   /* Hero */
 
-  .christmas-hero {
-    padding: 42px 5px 30px;
-  }
+  
 
-  .christmas-hero h1 {
-    font-size: 3.25rem;
-  }
+  
 
 
   /* Sorting */
@@ -812,7 +791,7 @@ body.christmas-body {
   gap: 8px;
   margin: 12px 0 4px;
   color: #fff;
-  font-family: 'Open Sans', sans-serif;
+  font-family: "Open Sans", sans-serif;
   font-size: 0.68rem;
   font-weight: 600;
   line-height: 1.4;
@@ -875,7 +854,7 @@ body.christmas-body {
 .course-prices { display:grid; grid-template-columns:repeat(auto-fit,minmax(76px,1fr)); gap:12px; }
 .course-price { min-width:0; display:flex; flex-direction:column; gap:5px; }
 .course-price span { font-size:14px; color:#bbb; }
-.course-price strong { font:400 clamp(24px,2.2vw,34px)/1 'Bebas Neue',sans-serif; color:#fff; font-variant-numeric:tabular-nums; }
+.course-price strong { font:400 clamp(24px,2.2vw,34px)/1 "Bebas Neue",sans-serif; color:#fff; font-variant-numeric:tabular-nums; }
 .course-price.selected-course strong { font-weight:700; }
 .course-unit { font-size:14px; color:#aaa; margin:7px 0 14px; }
 @media(max-width:620px) { .christmas-courses { gap:7px; } .course-btn { flex:1 0 auto; } .course-price strong { font-size:30px; } }
@@ -917,14 +896,14 @@ body.christmas-body {
 
 /* V6: compact mobile header, controls and cards */
 @media (max-width: 620px) {
-  .christmas-hero { padding: 32px 5px 22px; }
+  
   .christmas-hero .christmas-kicker { font-size: calc(.8rem - 1px); margin-bottom: 10px; }
-  .christmas-hero p { font-size: 14px; line-height: 1.5; }
+  
   .christmas-rule { margin-top: 20px; }
   .christmas-toolbar { display:grid; grid-template-columns:44px minmax(0,1fr); gap:8px; align-items:center; padding:12px 0 8px; }
   .christmas-count { min-width:0; overflow:hidden; }
   .christmas-count > span:not(.count-circle) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
-  .christmas-count .count-circle { width:44px; height:44px; flex:0 0 44px; box-sizing:border-box; border:1px solid #444; border-radius:6px; background:#151515; color:#9bd75a; font:700 14px 'Open Sans',sans-serif; }
+  .christmas-count .count-circle { width:44px; height:44px; flex:0 0 44px; box-sizing:border-box; border:1px solid #444; border-radius:6px; background:#151515; color:#9bd75a; font:700 14px "Open Sans",sans-serif; }
   .christmas-sort { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
   .christmas-sort-label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
   .christmas-courses { margin-bottom:16px; }
@@ -943,5 +922,5 @@ body.christmas-body {
 }
 
 /* Shared page introduction typography */
-.christmas-hero p {font-family: "Open Sans", sans-serif; font-size:1rem; font-weight:400; color:#b3b3b3; line-height:1.7;}
-@media(max-width:620px){.christmas-hero p {font-size:14px;line-height:1.5;}}
+
+@media(max-width:620px){}

@@ -1,6 +1,6 @@
 
 .radar-page .radar-page-content.hh-radar-sheet {position:static; transform:none; width:100%; max-width:1500px; max-height:none; overflow:visible; margin:24px auto 40px; padding:0 28px; box-sizing:border-box; border:0; border-radius:0; background:transparent; box-shadow:none;}
-.radar-page h1 {font-family:'Bebas Neue',sans-serif; font-size:clamp(32px,5vw,54px); line-height:1.1; margin:0 0 12px; color:#fff;}
+
 .radar-page .hh-radar-tabs button.active {background:#151515;color:#d4af37;border-color:#d4af37;font-weight:700;}
 .radar-location {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px;font-size:13px;color:#aaa;}
 .radar-location button {background:#12190e;border:1px solid #587b32;color:#fff;border-radius:6px;padding:10px 14px;min-height:44px;cursor:pointer;font:inherit;}
@@ -10,15 +10,15 @@
 
 /* Dedicated Radar page: editorial hero and responsive deal grid. */
 .radar-page .hh-radar-header {text-align:center; margin-bottom:22px;}
-.radar-page .hh-radar-header h1 {font-size:clamp(3rem,7vw,5.8rem);font-weight:400;line-height:.94;letter-spacing:.015em;max-width:1000px;margin:0 auto 18px;text-align:center;}
-.radar-page .hh-radar-sheet .hh-radar-header p {text-align:center;margin:0 auto 28px;max-width:1000px;}
+
+
 .radar-page .radar-page-content.hh-radar-sheet {margin-top:42px;}
 .radar-page #hh-radar-results {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-height:none;overflow:visible;}
 .radar-page .radar-card {display:flex;flex-direction:column;gap:14px;min-width:0;padding:20px;background:#101010;border:1px solid #303030;border-radius:5px;box-sizing:border-box;}
 .radar-card-top {display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
 .radar-card-identity {min-width:0;}
-.radar-page .radar-card h2 {font-family:'Open Sans',sans-serif;font-size:22px;font-weight:600;line-height:1.25;color:#fff;margin:0 0 5px;overflow-wrap:anywhere;text-align:left;}
-.radar-card-price {font-family:'Bebas Neue',sans-serif;font-size:36px;line-height:1;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.radar-page .radar-card h2 {font-family:"Open Sans",sans-serif;font-size:22px;font-weight:600;line-height:1.25;color:#fff;margin:0 0 5px;overflow-wrap:anywhere;text-align:left;}
+.radar-card-price {font-family:"Bebas Neue",sans-serif;font-size:36px;line-height:1;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums;}
 .radar-card-meta,.radar-card-saving,.radar-card-time {font-size:14px;line-height:1.45;color:#bdbdbd;}
 .radar-card-saving {display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;}
 .radar-card-bottom {margin-top:auto;border-top:1px solid #333;padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;}
@@ -33,13 +33,13 @@
 .radar-page #hh-radar-results > .hh-radar-empty {grid-column:1/-1;}
 .radar-page .hh-radar-note {margin-top:24px;}
 @media(max-width:1100px){.radar-page #hh-radar-results {grid-template-columns:repeat(2,minmax(0,1fr));}}
-@media(max-width:620px){.radar-page .radar-page-content.hh-radar-sheet {margin-top:30px;}.radar-page .hh-radar-header h1 {font-size:3.25rem;}.radar-page #hh-radar-results {grid-template-columns:minmax(0,1fr);gap:10px;}.radar-page .radar-card {padding:16px;gap:10px;}.radar-page .radar-card h2 {font-size:20px;}.radar-card-price {font-size:32px;}.radar-page .hh-radar-sheet .radar-stat span {font-size:12px;white-space:normal;}}
+@media(max-width:620px){.radar-page .radar-page-content.hh-radar-sheet {margin-top:30px;}.radar-page #hh-radar-results {grid-template-columns:minmax(0,1fr);gap:10px;}.radar-page .radar-card {padding:16px;gap:10px;}.radar-page .radar-card h2 {font-size:20px;}.radar-card-price {font-size:32px;}.radar-page .hh-radar-sheet .radar-stat span {font-size:12px;white-space:normal;}}
 
 /* V4: aligned editorial grid and explicit sort order. */
 .radar-page .radar-page-content.hh-radar-sheet {margin-top:0;}
 .radar-page .hh-radar-sheet .hh-radar-header {text-align:center;}
-.radar-page .hh-radar-header h1 {padding-top:92px;}
-.radar-page .hh-radar-sheet .hh-radar-header p {font-size:1rem;line-height:1.7;margin-bottom:36px;}
+
+
 .radar-page #hh-radar-results {gap:24px;grid-auto-flow:row;}
 .radar-page .radar-card {text-align:left;}
 .radar-page .radar-card-identity,.radar-page .radar-card-meta,.radar-page .radar-card-bottom>div,.radar-page .radar-card-status,.radar-page .radar-card-time {text-align:left;}
@@ -54,10 +54,10 @@
  .radar-page .hh-radar-sheet .radar-stat {flex-direction:row;justify-content:center;align-items:center;gap:14px;}
  .radar-page .hh-radar-sheet .radar-stat span {text-align:left;white-space:normal;}
 }
-@media(max-width:900px){.radar-page .hh-radar-header h1 {padding-top:70px;}}
+@media(max-width:900px){}
 @media(max-width:620px){
- .radar-page .hh-radar-header h1 {padding-top:60px;}
- .radar-page .hh-radar-sheet .hh-radar-header p {font-size:14px;line-height:1.5;margin-bottom:22px;}
+ 
+ 
  .radar-page #hh-radar-results {gap:16px;}
  .radar-page .hh-radar-sheet .radar-stat span {white-space:normal;text-align:center;}
  .radar-page .radar-card-top {min-height:0;}
@@ -67,9 +67,9 @@
 .radar-page .radar-mobile-break,.radar-page .hh-radar-sheet .radar-stat .radar-stat-short {display:none;}
 @media(max-width:620px){
  .radar-page .site-nav a,.radar-page .site-nav .nav-coming {font-size:clamp(11px,calc(3.4vw - 1px),14px);}
- .radar-page .hh-radar-header h1 {padding-top:30px;font-size:clamp(2.4rem,10vw,3.25rem);margin-bottom:16px;}
+ 
  .radar-page .radar-mobile-break {display:block;}
- .radar-page .hh-radar-sheet .hh-radar-header p {font-size:13px;line-height:1.5;margin-bottom:20px;}
+ 
  .radar-page .hh-radar-sheet .radar-stat {justify-content:flex-start;align-items:center;gap:6px;}
  .radar-page .hh-radar-sheet .radar-stat .radar-stat-long {display:none;}
  .radar-page .hh-radar-sheet .radar-stat .radar-stat-short {display:inline;white-space:nowrap;}
@@ -78,5 +78,5 @@
 }
 
 /* Shared page introduction typography */
-.radar-page .hh-radar-sheet .hh-radar-header p {font-family: "Open Sans", sans-serif; font-size:1rem; font-weight:400; color:#b3b3b3; line-height:1.7;}
-@media(max-width:620px){.radar-page .hh-radar-sheet .hh-radar-header p {font-size:14px;line-height:1.5;}}
+
+@media(max-width:620px){}
