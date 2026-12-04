@@ -191,7 +191,9 @@ lat: pub.lat,
         )
       : null,
         remainingMs: times.end - now,
-happyDurationMs: times.end - times.start
+happyDurationMs: times.end - times.start,
+startMinute: times.start.getHours()*60 + times.start.getMinutes(),
+endMinute: times.end.getHours()*60 + times.end.getMinutes()
 };
     })
     .filter(Boolean)
@@ -271,13 +273,24 @@ function renderHappyHours() {
   resultsEl.innerHTML = sortedHappyHours.length ? sortedHappyHours.map(pub => {
     const live = pub.status !== "Starting Soon";
     const tone = pub.status === "Ending Soon" ? "ending" : live ? "live" : "starting";
-    const progress = live && pub.happyDurationMs > 0 ? Math.max(0, Math.min(100, 100 * pub.remainingMs / pub.happyDurationMs)) : null;
+    const x = minute => 12 + Math.max(0, Math.min(1440, minute)) / 1440 * 296;
+    const current = now.getHours()*60 + now.getMinutes();
+    const startX = x(pub.startMinute), endX = x(pub.endMinute), nowX = x(current);
+    const clockLabel = minute => `${String(Math.floor(minute/60)).padStart(2,'0')}:${String(minute%60).padStart(2,'0')}`;
+    const timelineLabel = `Bangkok time: happy hour ${clockLabel(pub.startMinute)} to ${clockLabel(pub.endMinute)}; now ${clockLabel(current)}`;
+    const timeline = `<svg class="radar-timeline" viewBox="0 0 320 58" role="img" aria-label="${timelineLabel}">
+      <rect x="12" y="23" width="296" height="7" rx="1" fill="#303030"/>
+      <rect class="radar-timeline-window" x="${startX}" y="23" width="${Math.max(0,endX-startX)}" height="7" rx="1"/>
+      <line x1="${nowX}" x2="${nowX}" y1="17" y2="36" stroke="#fff" stroke-width="1.5"/>
+      <text x="${Math.max(20,Math.min(300,nowX))}" y="12" text-anchor="middle" fill="#fff">NOW</text>
+      ${[0,6,12,18,24].map(h=>`<text x="${x(h*60)}" y="48" text-anchor="middle" fill="#aaa">${String(h).padStart(2,'0')}</text>`).join('')}
+    </svg>`;
     const map = sanitizeURL(pub.google_maps_link);
     return `<article class="radar-card radar-card-${tone}">
       <div class="radar-card-top"><div class="radar-card-identity"><h2>${escapeHTML(pub.name)}</h2><div class="radar-card-meta">${escapeHTML(pub.area || "")}${Number.isFinite(pub.distance) ? `${pub.area ? " · " : ""}${pub.distance.toFixed(1)} km` : ""}</div></div><div class="radar-card-price">฿${escapeHTML(pub.price)}</div></div>
       <div class="radar-card-saving">${Number(pub.originalPrice) > 0 ? `<span>Regular ฿${escapeHTML(pub.originalPrice)}</span>${pub.saving > 0 ? `<span>Save ฿${pub.saving} (${pub.savingPct}%)</span>` : ""}` : "<span>Happy hour price</span>"}</div>
       <div class="radar-card-bottom"><div><div class="radar-card-status">${live && tone === "live" ? "Live now" : escapeHTML(pub.status)}</div><div class="radar-card-time">${escapeHTML(pub.statusText)}</div></div>${map ? `<a href="${escapeHTML(map)}" target="_blank" rel="noopener noreferrer">View map</a>` : ""}</div>
-      ${progress !== null ? `<div class="radar-card-track" role="progressbar" aria-label="Happy hour time remaining" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(progress)}"><div style="width:${progress}%"></div></div>` : `<div class="radar-card-track radar-card-track-inactive" aria-hidden="true"></div>`}
+      ${timeline}
     </article>`;
   }).join("") : `<p class="hh-radar-empty">No matching live or upcoming deals right now. Check back later or explore the main tracker.</p>`;
 }

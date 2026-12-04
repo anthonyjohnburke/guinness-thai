@@ -80,3 +80,9 @@
 /* Shared page introduction typography */
 
 @media(max-width:620px){}
+
+/* Shared 24-hour Bangkok schedule scale. */
+.radar-page .radar-timeline {display:block;width:100%;height:auto;overflow:visible;font-family:"Open Sans",sans-serif;font-size:11px;}
+.radar-timeline-window {fill:#9bd75a;}
+.radar-card-ending .radar-timeline-window {fill:#d4af37;}
+.radar-card-starting .radar-timeline-window {fill:#888;}
