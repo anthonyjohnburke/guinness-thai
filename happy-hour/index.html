@@ -121,7 +121,11 @@
     <h1>Guinness Happy<span class="radar-mobile-break"></span> Hour Radar</h1>
     <p>Find live and upcoming Guinness happy hour deals across Bangkok.</p>
   </div>
-  <div id="hh-radar-summary" aria-live="polite" class="hh-radar-summary"></div>
+  <div id="hh-radar-summary" aria-live="polite" class="hh-radar-summary">
+    <div class="radar-stat radar-stat-live"><strong>–</strong><span>Live now</span></div>
+    <div class="radar-stat"><strong>–</strong><span><span class="radar-stat-long">Starting in less than 1 hour</span><span class="radar-stat-short">Starting &lt;1 hr</span></span></div>
+    <div class="radar-stat radar-stat-ending"><strong>–</strong><span><span class="radar-stat-long">Ending in less than 1 hour</span><span class="radar-stat-short">Ending &lt;1 hr</span></span></div>
+  </div>
 </div>
 
 <div class="radar-location"><button type="button" id="radar-location">Use my location</button><span id="radar-location-status" role="status">Enable location to find your nearest deal.</span></div>
@@ -133,11 +137,12 @@
 </div>
 
     <div class="radar-card-section">
-      <div class="radar-grid-caption"><span id="radar-deal-count"></span><span id="radar-sort-description">Price: low to high</span></div>
-      <div id="hh-radar-results" aria-live="polite">
-        <div class="hh-radar-empty">
-          Loading happy hours…
-        </div>
+      <div class="radar-grid-caption"><span id="radar-deal-count">Loading deals…</span><span id="radar-sort-description">Price: low to high</span></div>
+      <div id="hh-radar-results" aria-live="polite" aria-busy="true">
+        <article class="radar-card radar-loading-card" aria-hidden="true"><div class="radar-loading-line"></div><div class="radar-loading-line"></div><div class="radar-loading-line"></div><div class="radar-loading-line"></div></article>
+        <article class="radar-card radar-loading-card" aria-hidden="true"><div class="radar-loading-line"></div><div class="radar-loading-line"></div><div class="radar-loading-line"></div><div class="radar-loading-line"></div></article>
+        <article class="radar-card radar-loading-card" aria-hidden="true"><div class="radar-loading-line"></div><div class="radar-loading-line"></div><div class="radar-loading-line"></div><div class="radar-loading-line"></div></article>
+
       </div>
     </div>
 
