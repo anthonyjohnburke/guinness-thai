@@ -53,7 +53,7 @@ function menuPreviewUrl(image) {
   const url = new URL(image);
   const name = url.pathname.split('/').pop();
   if (url.origin !== location.origin || !url.pathname.startsWith('/images/christmas/') || !menuPreviewFiles.has(name)) return image;
-  return new URL('/images/christmas/previews/' + name + '.webp', location.origin).href;
+  return new URL('/images/christmas/previews/' + name + '.webp?v=3', location.origin).href;
 }
 
 
@@ -826,8 +826,10 @@ function closeMenu() {
 
 async function load() {
   try {
-    const response =
-      await fetch(CHRISTMAS_URL);
+    const early = window.christmasEarlyRequest;
+    delete window.christmasEarlyRequest;
+    const result = early ? await early : null;
+    const response = result?.response || await fetch(CHRISTMAS_URL);
 
     if (!response.ok) {
       throw new Error(
