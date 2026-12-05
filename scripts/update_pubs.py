@@ -377,14 +377,8 @@ def update_home_metadata(home, stats):
                            "encodingFormat": "application/json", "contentUrl": base + path}
                           for name, path in [("Venue data", "pubs.json"), ("Summary statistics", "stats.json")]]}
     ]}
-    summary = (f'Pints of Bangkok tracks {stats["pub_count"]} active venues in Bangkok and surrounding areas. '
-               f'The average recorded regular Guinness Draught price is ฿{stats["average_price_thb"]}, '
-               f'with a median of ฿{stats["median_price_thb"]:g}. Recorded prices range from '
-               f'฿{stats["cheapest_price_thb"]} to ฿{stats["most_expensive_price_thb"]}, including restricted-access venues where listed. '
-               f'Data generated {stats["date_generated"]}. '
-               '<a href="/pubs.html">Browse the pub directory and verification dates.</a>')
     schema = '<script type="application/ld+json">\n' + json.dumps(graph, ensure_ascii=False, indent=2).replace("<", "\\u003c") + '\n</script>'
-    for marker, content in [("DATA SCHEMA", schema), ("PRICE SUMMARY", summary)]:
+    for marker, content in [("DATA SCHEMA", schema)]:
         pattern = r'(<!-- BEGIN GENERATED ' + marker + r' -->).*?(<!-- END GENERATED ' + marker + r' -->)'
         home, count = re.subn(pattern, lambda m: m[1] + "\n" + content + "\n" + m[2], home, flags=re.S)
         if count != 1:
