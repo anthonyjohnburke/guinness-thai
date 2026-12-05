@@ -4980,7 +4980,7 @@ body.radar-not-visible .christmas-banner {
 .site-nav a, .site-nav button { position: relative; }
 .site-nav a:hover, .site-nav button:hover, .site-nav [aria-current="page"] { border-bottom-color: transparent; }
 .site-nav a:hover::after, .site-nav button:hover::after, .site-nav [aria-current="page"]::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 7px; height: 2px; background: #171717; pointer-events: none;
+  content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 2px; background: #171717; pointer-events: none;
 }
 
 /* Desktop Happy Hour Radar action; mobile two-button layout stays unchanged. */
