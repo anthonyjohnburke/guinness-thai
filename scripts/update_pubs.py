@@ -358,6 +358,40 @@ def main():
     publish(rows)
 
 
+def update_home_metadata(home, stats):
+    base = "https://www.guinnessthailand.com/"
+    org = base + "#organization"
+    dataset = base + "#dataset"
+    graph = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Organization", "@id": org, "name": "Pints of Bangkok",
+         "url": base, "sameAs": ["https://www.instagram.com/pintsofbangkok/"]},
+        {"@type": "WebSite", "@id": base + "#website", "name": "Pints of Bangkok",
+         "url": base, "inLanguage": "en", "publisher": {"@id": org}},
+        {"@type": "Dataset", "@id": dataset, "name": "Pints of Bangkok Guinness Price Dataset",
+         "description": "Regular Guinness Draught prices, happy hour deals, venue locations and price verification dates for active tracked venues in Bangkok and surrounding areas.",
+         "url": base + "pubs.html", "creator": {"@id": org}, "publisher": {"@id": org},
+         "dateModified": stats["date_modified"], "isAccessibleForFree": True,
+         "spatialCoverage": {"@type": "Place", "name": "Bangkok and surrounding areas, Thailand"},
+         "variableMeasured": ["Regular Guinness Draught price (THB)", "Happy hour price (THB)", "Venue location", "Price verification date"],
+         "distribution": [{"@type": "DataDownload", "name": name,
+                           "encodingFormat": "application/json", "contentUrl": base + path}
+                          for name, path in [("Venue data", "pubs.json"), ("Summary statistics", "stats.json")]]}
+    ]}
+    summary = (f'Pints of Bangkok tracks {stats["pub_count"]} active venues in Bangkok and surrounding areas. '
+               f'The average recorded regular Guinness Draught price is ฿{stats["average_price_thb"]}, '
+               f'with a median of ฿{stats["median_price_thb"]:g}. Recorded prices range from '
+               f'฿{stats["cheapest_price_thb"]} to ฿{stats["most_expensive_price_thb"]}, including restricted-access venues where listed. '
+               f'Data generated {stats["date_generated"]}. '
+               '<a href="/pubs.html">Browse the pub directory and verification dates.</a>')
+    schema = '<script type="application/ld+json">\n' + json.dumps(graph, ensure_ascii=False, indent=2).replace("<", "\\u003c") + '\n</script>'
+    for marker, content in [("DATA SCHEMA", schema), ("PRICE SUMMARY", summary)]:
+        pattern = r'(<!-- BEGIN GENERATED ' + marker + r' -->).*?(<!-- END GENERATED ' + marker + r' -->)'
+        home, count = re.subn(pattern, lambda m: m[1] + "\n" + content + "\n" + m[2], home, flags=re.S)
+        if count != 1:
+            raise ValueError(f"Missing or duplicate generated block: {marker}")
+    return home
+
+
 def publish(rows):
     pubs = [transform(row) for row in rows
             if text(row.get("name"))
@@ -375,7 +409,18 @@ def publish(rows):
         "median_price_thb": median(prices),
         "source": "https://www.guinnessthailand.com/pubs.json",
     }
+    generated = datetime.now(ZoneInfo("Asia/Bangkok")).date().isoformat()
+    public_json = json.dumps(pubs, ensure_ascii=False, indent=2) + "\n"
+    previous = {}
+    if STATS_OUTPUT.exists():
+        previous = json.loads(STATS_OUTPUT.read_text(encoding="utf-8"))
+    unchanged = JSON_OUTPUT.exists() and JSON_OUTPUT.read_text(encoding="utf-8") == public_json
+    modified = (previous.get("date_modified") if unchanged else None) or generated
+    stats.update({"date_generated": generated, "date_modified": modified,
+                  "publisher": "Pints of Bangkok",
+                  "methodology": "Active venues with a positive recorded regular price; verification dates are venue-specific."})
     home = HOME_OUTPUT.read_text(encoding="utf-8")
+    home = update_home_metadata(home, stats)
     for key, value in {"pubs": str(len(pubs)), "cheapest": f"฿{min(prices)}",
                        "expensive": f"฿{max(prices)}", "gap": f"฿{stats['price_gap_thb']}",
                        "average": f"฿{stats['average_price_thb']}"}.items():
