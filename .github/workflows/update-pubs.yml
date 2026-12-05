@@ -20,6 +20,9 @@ jobs:
           python-version: "3.12"
       - name: Build public pub data and homepage statistics
         run: python scripts/update_pubs.py
+      - name: Build seasonal Christmas data
+        continue-on-error: true
+        run: python scripts/update_christmas.py
       - name: Update sitemap and commit changed data
         run: |
           PUB_DATA_CHANGED=false
@@ -47,12 +50,13 @@ jobs:
           print(f"Updated homepage and pub directory sitemap lastmod to {today}")
           '
           fi
-          if [ -z "$(git status --porcelain -- pubs.json pubs.html stats.json index.html sitemap.xml happy-hour.json)" ]; then
+          if [ -z "$(git status --porcelain -- pubs.json pubs.html stats.json index.html sitemap.xml happy-hour.json christmas.json)" ]; then
             echo "No pub data or directory changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add pubs.json pubs.html stats.json index.html sitemap.xml happy-hour.json
+          if [ -f christmas.json ]; then git add christmas.json; fi
           git commit -m "Update public pub data"
           git push
