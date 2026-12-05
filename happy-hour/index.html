@@ -26,7 +26,7 @@
   >
 
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="../happy-hour.css">
+  <link rel="stylesheet" href="../happy-hour.css?v=20261205-2">
   <link rel="stylesheet" href="../page-layout.css">
 
   <meta name="robots" content="index, follow">
@@ -79,6 +79,17 @@
     gtag('js', new Date());
     gtag('config', 'G-8BP0BPQ5GP');
   </script>
+  <style>
+    .radar-page .hh-radar-sheet #hh-radar-summary {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-height:100px;box-sizing:border-box;}
+    .radar-page #hh-radar-results[aria-busy="true"] {display:grid;min-height:260px;}
+    .radar-page #hh-radar-results[aria-busy="true"] .radar-loading-card {display:flex;min-height:260px;}
+    .radar-page:has(#hh-radar-results[aria-busy="true"]) .hh-radar-note,
+    .radar-page:has(#hh-radar-results[aria-busy="true"]) #footer {visibility:hidden;}
+    @media(max-width:620px){
+      .radar-page .hh-radar-sheet #hh-radar-summary {min-height:96px;}
+      .radar-page #hh-radar-results[aria-busy="true"] .radar-loading-card {min-height:240px;}
+    }
+  </style>
 </head>
 
 
@@ -90,7 +101,7 @@
           <img
             src="../pint-glass-logo-new.svg"
             alt="Pints of Bangkok logo"
-            id="logo"
+            id="logo" width="708" height="320"
           >
         </a>
       </div>
@@ -164,4 +175,4 @@
       </div>
 
     </footer>
-</div><script src="../happy-hour.js" defer></script></body></html>
+</div><script src="../happy-hour.js?v=20261205-2" defer></script></body></html>
