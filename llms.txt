@@ -7,6 +7,7 @@
 - [Price statistics](https://www.guinnessthailand.com/stats.json): Machine-readable summary of active tracked venues with recorded regular prices, including venue count, minimum, maximum, average and median prices in Thai baht (THB).
 - [Pub dataset](https://www.guinnessthailand.com/pubs.json): Machine-readable venue-level data, including prices, locations and price verification dates.
 - [Pub directory](https://www.guinnessthailand.com/pubs.html): Human-readable static directory with individual venue prices and verification dates.
+- [Happy hour dataset](https://www.guinnessthailand.com/happy-hour.json): Machine-readable Guinness happy hour prices, savings, schedules, promotion conditions and venue verification dates.
 
 ## Website pages
 
