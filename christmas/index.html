@@ -26,7 +26,7 @@
   >
 
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="../christmas.css">
+  <link rel="stylesheet" href="../christmas.css?v=20261205-1">
   <link rel="stylesheet" href="../page-layout.css">
 
   <meta name="robots" content="index, follow">
@@ -82,7 +82,7 @@
 </head>
 
 
-<body class="christmas-body site-nav-body">
+<body class="christmas-body site-nav-body christmas-is-loading">
 
   <div class="page-wrap">
 
@@ -96,7 +96,7 @@
           <img
             src="../pint-glass-logo-new.svg"
             alt="Pints of Bangkok logo"
-            id="logo"
+            id="logo" width="708" height="320"
           >
         </a>
       </div>
@@ -154,7 +154,8 @@
           class="christmas-count"
           id="dinner-count"
         >
-          Loading Christmas dinners…
+          <span class="count-circle" aria-hidden="true">–</span>
+          <span>venues currently listed</span>
         </div>
 
 
@@ -208,12 +209,13 @@
       <section
         id="christmas-grid"
         class="christmas-grid"
-        aria-live="polite"
+        aria-live="polite" aria-busy="true"
       >
 
-        <div class="christmas-loading">
-          Loading Christmas dinners…
-        </div>
+        <div class="christmas-loading" role="status">Loading Christmas dinners…</div>
+        <div class="dinner-card christmas-skeleton" aria-hidden="true"><div class="card-top"><div class="skeleton-line short"></div><div class="skeleton-line heading"></div></div><div class="card-menu-preview"></div><div class="card-body"><div class="skeleton-line"></div><div class="skeleton-line short"></div></div></div>
+        <div class="dinner-card christmas-skeleton" aria-hidden="true"><div class="card-top"><div class="skeleton-line short"></div><div class="skeleton-line heading"></div></div><div class="card-menu-preview"></div><div class="card-body"><div class="skeleton-line"></div><div class="skeleton-line short"></div></div></div>
+        <div class="dinner-card christmas-skeleton" aria-hidden="true"><div class="card-top"><div class="skeleton-line short"></div><div class="skeleton-line heading"></div></div><div class="card-menu-preview"></div><div class="card-body"><div class="skeleton-line"></div><div class="skeleton-line short"></div></div></div>
 
       </section>
 
@@ -326,7 +328,7 @@
   <!-- CHRISTMAS PAGE JAVASCRIPT -->
 
   <script
-    src="../christmas.js"
+    src="../christmas.js?v=20261205-1"
     defer
   ></script>
 
