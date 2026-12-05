@@ -1501,7 +1501,7 @@ priceEl.addEventListener("click", (e) => {
 
     if (targetId === "happy-list") {
       const open = target.classList.contains("is-open");
-      button.textContent = open ? "Hide Happy Hour Deals" : "Show Happy Hour Deals";
+      button.textContent = open ? "Hide Top 5" : "Show Top 5";
       button.setAttribute("aria-expanded", String(open));
     }
 
