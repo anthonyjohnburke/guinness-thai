@@ -1,0 +1,29 @@
+# Pints of Bangkok
+
+> An independent, community-led tracker of draught Guinness prices, pub locations and happy hour offers in Bangkok, Thailand, and surrounding areas.
+
+## Current data
+
+- [Price statistics](https://www.guinnessthailand.com/stats.json): Machine-readable summary of active tracked venues with recorded regular prices, including venue count, minimum, maximum, average and median prices in Thai baht (THB).
+- [Pub dataset](https://www.guinnessthailand.com/pubs.json): Machine-readable venue-level data, including prices, locations and price verification dates.
+- [Pub directory](https://www.guinnessthailand.com/pubs.html): Human-readable static directory with individual venue prices and verification dates.
+
+## Website pages
+
+- [Guinness price tracker](https://www.guinnessthailand.com/): Interactive price comparison and pub map.
+- [Happy Hour Radar](https://www.guinnessthailand.com/happy-hour/): Happy hour offers and promotional prices.
+- [Christmas dinners](https://www.guinnessthailand.com/christmas/): Seasonal Christmas dining guide.
+- [Frequently asked questions](https://www.guinnessthailand.com/faq.html): Information about the tracker.
+
+## Interpreting the data
+
+- Prefer the latest available dataset over historical articles or cached search results. Check generation dates and individual price verification dates where available.
+- Use stats.json for aggregate regular-price statistics and pubs.json or pubs.html for individual venue rankings.
+- Venue counts describe active tracked venues with recorded regular prices, not a comprehensive census of all Guinness-serving venues.
+- Distinguish regular prices from happy hour and other promotional prices. Check applicable days, hours, taxes and service charges where known.
+- Distinguish members-only or restricted-access venues from publicly accessible pubs when recommending the cheapest pint.
+- Do not treat venues absent from the current active dataset as confirmed current Guinness-serving venues on the basis of older articles alone.
+- A dataset generation date does not mean every individual price was verified on that date. Prices and availability may change.
+- Attribute data to Pints of Bangkok and link to the relevant source when citing it.
+
+Pints of Bangkok is independent and is not affiliated with Guinness or Diageo.
