@@ -3,6 +3,9 @@
 
 import html
 import json
+import math
+import re
+from statistics import median
 import urllib.request
 from datetime import datetime
 from pathlib import Path
@@ -14,6 +17,8 @@ SHEET_URL = "https://opensheet.elk.sh/1FENGaj61vr2_6BWbqnYL7k6lkANGIdcBpRciPQU3S
 
 JSON_OUTPUT = ROOT / "pubs.json"
 HTML_OUTPUT = ROOT / "pubs.html"
+STATS_OUTPUT = ROOT / "stats.json"
+HOME_OUTPUT = ROOT / "index.html"
 
 
 def text(value):
@@ -26,7 +31,12 @@ def number(value, *, integer=False):
     if value is None:
         return None
 
-    parsed = float(value.replace(",", ""))
+    try:
+        parsed = float(value.replace(",", ""))
+    except ValueError:
+        return None
+    if not math.isfinite(parsed):
+        return None
     return int(parsed) if integer else parsed
 
 
@@ -193,6 +203,7 @@ def build_structured_data(pubs):
         indent=2,
     )
 
+    json_ld = json_ld.replace("<", "\\u003c")
     return f"""
   <script type="application/ld+json">
 {json_ld}
@@ -344,28 +355,40 @@ def main():
     with urllib.request.urlopen(request, timeout=30) as response:
         rows = json.load(response)
 
-    pubs = [
-        transform(row)
-        for row in rows
-        if text(row.get("name"))
-    ]
+    publish(rows)
 
-    JSON_OUTPUT.write_text(
-        json.dumps(
-            pubs,
-            ensure_ascii=False,
-            indent=2,
-        ) + "\n",
-        encoding="utf-8",
-    )
 
-    HTML_OUTPUT.write_text(
-        build_html(pubs),
-        encoding="utf-8",
-    )
-
-    print(f"Wrote {len(pubs)} pubs to {JSON_OUTPUT}")
-    print(f"Wrote {len(pubs)} pubs to {HTML_OUTPUT}")
+def publish(rows):
+    pubs = [transform(row) for row in rows
+            if text(row.get("name"))
+            and (text(row.get("status")) or "").casefold() == "active"
+            and (number(row.get("price"), integer=True) or 0) > 0]
+    if not pubs:
+        raise ValueError("No eligible pubs; refusing to overwrite public data")
+    prices = [p["price_thb"] for p in pubs]
+    stats = {
+        "currency": "THB", "scope": "Active Bangkok venues with recorded regular Guinness Draught prices",
+        "pub_count": len(pubs), "cheapest_price_thb": min(prices),
+        "most_expensive_price_thb": max(prices),
+        "price_gap_thb": max(prices) - min(prices),
+        "average_price_thb": math.floor(sum(prices) / len(prices) + 0.5),
+        "median_price_thb": median(prices),
+        "source": "https://www.guinnessthailand.com/pubs.json",
+    }
+    home = HOME_OUTPUT.read_text(encoding="utf-8")
+    for key, value in {"pubs": str(len(pubs)), "cheapest": f"฿{min(prices)}",
+                       "expensive": f"฿{max(prices)}", "gap": f"฿{stats['price_gap_thb']}",
+                       "average": f"฿{stats['average_price_thb']}"}.items():
+        home, count = re.subn(r'(id="stat-' + key + r'">)[^<]*(</div>)',
+                              lambda m: m[1] + value + m[2], home)
+        if count != 1:
+            raise ValueError(f"Missing or duplicate homepage statistic: {key}")
+    directory = build_html(pubs)
+    for path, content in [(JSON_OUTPUT, json.dumps(pubs, ensure_ascii=False, indent=2) + "\n"),
+                          (STATS_OUTPUT, json.dumps(stats, ensure_ascii=False, indent=2) + "\n"),
+                          (HTML_OUTPUT, directory), (HOME_OUTPUT, home)]:
+        path.write_text(content, encoding="utf-8")
+    print(f"Published {len(pubs)} active priced pubs")
 
 
 if __name__ == "__main__":
