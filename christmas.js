@@ -233,7 +233,7 @@ function render() {
   const grid =
     document.getElementById('christmas-grid');
 
-  if (!grid) return;
+  if (!grid || document.body.classList.contains('christmas-is-loading')) return;
 
   const rows = sortedRows();
 
@@ -831,8 +831,12 @@ async function load() {
         (row.dinner_price || courseOptions(row).length)
     );
 
+    document.body.classList.remove('christmas-is-loading');
+    document.getElementById('christmas-grid')?.setAttribute('aria-busy', 'false');
     render();
   } catch (error) {
+    document.body.classList.remove('christmas-is-loading');
+    document.getElementById('christmas-grid')?.setAttribute('aria-busy', 'false');
     console.warn(error);
 
     const count =

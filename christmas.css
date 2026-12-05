@@ -924,3 +924,20 @@ body.christmas-body {
 /* Shared page introduction typography */
 
 @media(max-width:620px){}
+
+/* Performance V1: stable initial grid and toolbar. */
+.christmas-is-loading .christmas-note,
+.christmas-is-loading .christmas-return,
+.christmas-is-loading #footer { visibility:hidden; }
+.christmas-is-loading .christmas-grid { position:relative; }
+.christmas-is-loading .christmas-loading { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); padding:0; margin:0; }
+.christmas-skeleton { pointer-events:none; min-height:400px; }
+.christmas-skeleton .card-menu-preview { background:#202020; }
+.christmas-skeleton .skeleton-line { height:12px; width:75%; background:#292929; border-radius:2px; margin:0 0 12px; }
+.christmas-skeleton .skeleton-line.short { width:42%; height:9px; }
+.christmas-skeleton .skeleton-line.heading { width:70%; height:28px; margin-bottom:0; }
+.christmas-is-loading .christmas-count { min-height:34px; }
+@media(max-width:620px){
+  .christmas-is-loading .christmas-count { min-height:44px; }
+  .christmas-skeleton { min-height:400px; }
+}
