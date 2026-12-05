@@ -19,6 +19,7 @@ JSON_OUTPUT = ROOT / "pubs.json"
 HTML_OUTPUT = ROOT / "pubs.html"
 STATS_OUTPUT = ROOT / "stats.json"
 HOME_OUTPUT = ROOT / "index.html"
+HAPPY_OUTPUT = ROOT / "happy-hour.json"
 
 
 def text(value):
@@ -375,7 +376,7 @@ def update_home_metadata(home, stats):
          "variableMeasured": ["Regular Guinness Draught price (THB)", "Happy hour price (THB)", "Venue location", "Price verification date"],
          "distribution": [{"@type": "DataDownload", "name": name,
                            "encodingFormat": "application/json", "contentUrl": base + path}
-                          for name, path in [("Venue data", "pubs.json"), ("Summary statistics", "stats.json")]]}
+                          for name, path in [("Venue data", "pubs.json"), ("Summary statistics", "stats.json"), ("Happy hour offers", "happy-hour.json")]]}
     ]}
     schema = '<script type="application/ld+json">\n' + json.dumps(graph, ensure_ascii=False, indent=2).replace("<", "\\u003c") + '\n</script>'
     for marker, content in [("DATA SCHEMA", schema)]:
@@ -384,6 +385,32 @@ def update_home_metadata(home, stats):
         if count != 1:
             raise ValueError(f"Missing or duplicate generated block: {marker}")
     return home
+
+
+def build_happy_hours(pubs, generated):
+    offers = []
+    for pub in pubs:
+        price = pub["happy_hour_price_thb"]
+        if not price or price <= 0:
+            continue
+        special = pub["special"] or ""
+        times = re.findall(r"(?<!\d)([01]?\d|2[0-3]):([0-5]\d)(?!\d)", special)
+        start = end = None
+        # Only extract a single unambiguous 24-hour range.
+        if len(times) == 2 and not re.search(r"\b(?:am|pm)\b", special, re.I):
+            start, end = [f"{int(h):02d}:{m}" for h, m in times]
+        days = "daily" if re.search(r"\b(?:daily|every day|everyday)\b", special, re.I) and not re.search(r"\b(?:except|excluding|only|not)\b", special, re.I) else None
+        saving = pub["price_thb"] - price
+        offers.append({**pub, "start_time": start, "end_time": end,
+                       "applicable_days": days, "saving_thb": saving,
+                       "discount_percent": round(100 * saving / pub["price_thb"], 1)})
+    offers.sort(key=lambda p: (p["happy_hour_price_thb"], p["name"].casefold()))
+    return {"publisher": "Pints of Bangkok", "currency": "THB",
+            "timezone": "Asia/Bangkok", "date_generated": generated,
+            "source": "https://www.guinnessthailand.com/pubs.json",
+            "radar_url": "https://www.guinnessthailand.com/happy-hour/",
+            "methodology": "Active venues with positive regular and happy hour prices. Original special text governs days, times and conditions. Null schedule fields mean unspecified or not safely parsed; not a live availability feed. Price verification dates are venue-specific, not necessarily offer-specific.",
+            "offer_count": len(offers), "offers": offers}
 
 
 def publish(rows):
@@ -423,7 +450,9 @@ def publish(rows):
         if count != 1:
             raise ValueError(f"Missing or duplicate homepage statistic: {key}")
     directory = build_html(pubs)
+    happy = build_happy_hours(pubs, generated)
     for path, content in [(JSON_OUTPUT, json.dumps(pubs, ensure_ascii=False, indent=2) + "\n"),
+                          (HAPPY_OUTPUT, json.dumps(happy, ensure_ascii=False, indent=2) + "\n"),
                           (STATS_OUTPUT, json.dumps(stats, ensure_ascii=False, indent=2) + "\n"),
                           (HTML_OUTPUT, directory), (HOME_OUTPUT, home)]:
         path.write_text(content, encoding="utf-8")
