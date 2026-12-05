@@ -86,3 +86,12 @@
 .radar-timeline-window {fill:#9bd75a;}
 .radar-card-ending .radar-timeline-window {fill:#d4af37;}
 .radar-card-starting .radar-timeline-window {fill:#888;}
+
+/* Reserve the initial layout while the sheet loads. */
+.radar-page .radar-stat strong {font-variant-numeric:tabular-nums;min-width:2ch;text-align:center;}
+.radar-page .radar-grid-caption {min-height:20px;}
+.radar-page .radar-loading-card {min-height:260px;justify-content:space-between;}
+.radar-loading-line {height:12px;width:65%;background:#252525;border-radius:2px;}
+.radar-loading-line:first-child {height:28px;width:80%;}
+.radar-loading-line:last-child {height:7px;width:100%;}
+@media(max-width:620px){.radar-page .radar-loading-card {min-height:240px;}}

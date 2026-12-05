@@ -270,6 +270,7 @@ function renderHappyHours() {
   document.getElementById("radar-deal-count").textContent = `${sortedHappyHours.length} happy hour ${sortedHappyHours.length === 1 ? "deal" : "deals"}`;
   document.getElementById("radar-sort-description").textContent = ({nearest:"Distance: nearest first", cheapest:"Price: low to high", ending:"Time left: shortest first", longest:"Time left: longest first"})[radarSort];
 
+  resultsEl.setAttribute("aria-busy", "false");
   resultsEl.innerHTML = sortedHappyHours.length ? sortedHappyHours.map(pub => {
     const live = pub.status !== "Starting Soon";
     const tone = pub.status === "Ending Soon" ? "ending" : live ? "live" : "starting";
@@ -329,7 +330,7 @@ if (sortTabs) {
 
 let radarPubs = null;
 const refreshRadar = () => { if (radarPubs) initHappyHourRadarData(radarPubs); };
-fetch(SHEET_URL).then(r => {if (!r.ok) throw Error('Data unavailable'); return r.json();}).then(pubs => {if (!Array.isArray(pubs)) throw Error('Invalid data'); radarPubs = pubs; refreshRadar();}).catch(() => {document.getElementById('hh-radar-results').textContent = 'Unable to load happy hours. Please refresh to try again.';});
+fetch(SHEET_URL).then(r => {if (!r.ok) throw Error('Data unavailable'); return r.json();}).then(pubs => {if (!Array.isArray(pubs)) throw Error('Invalid data'); radarPubs = pubs; refreshRadar();}).catch(() => {const results = document.getElementById('hh-radar-results'); results.setAttribute('aria-busy', 'false'); results.innerHTML = '<p class="hh-radar-empty">Unable to load happy hours. Please refresh to try again.</p>'; document.getElementById('radar-deal-count').textContent = 'Deals unavailable';});
 setInterval(refreshRadar, 30000);
 document.getElementById('radar-location').onclick = () => {
  const status = document.getElementById('radar-location-status');
