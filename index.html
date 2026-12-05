@@ -5,8 +5,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
-<title>Best Guinness in Bangkok, Thailand 2026 | Prices, Maps & Cheapest Pints</title>
-  <meta name="description" content="Discover the best Guinness in Bangkok and across Thailand. Compare prices, find top pubs, and see where to get the cheapest pint.">
+<title>Guinness Prices in Bangkok | Pub Map & Happy Hour | Pints of Bangkok</title>
+  <meta name="description" content="Compare Guinness Draught prices across Bangkok with Pints of Bangkok, an independent pub tracker with happy hour deals, maps and price verification dates.">
   <meta name="referrer" content="strict-origin-when-cross-origin" />
 
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -27,6 +27,7 @@
   <!-- Mapbox -->
 <link rel="canonical" href="https://www.guinnessthailand.com/">
   <link rel="alternate" type="application/json" href="/pubs.json" title="Pints of Bangkok pub data">
+  <link rel="alternate" type="application/json" href="/stats.json" title="Pints of Bangkok price statistics">
   <link rel="preconnect" href="https://api.mapbox.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,14 +56,14 @@
 
   <meta property="og:title" content="Best Guinness in Bangkok">
 <meta property="og:description" content="Track Guinness prices across Bangkok and find the best-value pint.">
-<meta property="og:image" content="https://guinnessthailand.com/preview.jpg">
-  <meta property="og:url" content="https://guinnessthailand.com">
+<meta property="og:image" content="https://www.guinnessthailand.com/preview.jpg">
+  <meta property="og:url" content="https://www.guinnessthailand.com">
 <meta property="og:type" content="website">
 
   <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Best Guinness in Bangkok">
 <meta name="twitter:description" content="Find the best-value Guinness in Bangkok 🍻">
-<meta name="twitter:image" content="https://guinnessthailand.com/preview.jpg">
+<meta name="twitter:image" content="https://www.guinnessthailand.com/preview.jpg">
 
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-8BP0BPQ5GP"></script>
@@ -73,56 +74,77 @@
     gtag('config', 'G-8BP0BPQ5GP');
   </script>
 
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Best Guinness in Bangkok",
-  "url": "https://guinnessthailand.com",
-  "description": "Track Guinness prices across Bangkok and find the best-value pint.",
-  "inLanguage": "en"
-}
-</script>
-
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Dataset",
-  "name": "Pints of Bangkok Guinness Price Dataset",
-  "description": "A regularly updated dataset of Bangkok venues serving Guinness Draught, including pint prices, happy hour prices, locations, nearby public transport and price verification dates.",
-  "url": "https://www.guinnessthailand.com/",
-  "creator": {
-    "@type": "Organization",
-    "name": "Pints of Bangkok",
-    "url": "https://www.guinnessthailand.com/"
-  },
-  "spatialCoverage": {
-    "@type": "Place",
-    "name": "Bangkok, Thailand"
-  },
-  "keywords": [
-    "Guinness",
-    "Guinness Draught",
-    "Bangkok pubs",
-    "Guinness prices",
-    "happy hour",
-    "Thailand"
-  ],
-  "isAccessibleForFree": true,
-  "variableMeasured": [
-    "Guinness Draught pint price in Thai baht",
-    "Happy hour Guinness price in Thai baht",
-    "Venue location",
-    "Price verification date"
-  ],
-  "distribution": {
-    "@type": "DataDownload",
-    "encodingFormat": "application/json",
-    "contentUrl": "https://www.guinnessthailand.com/pubs.json"
-  }
-}
-</script>
   
+
+  
+  
+<!-- BEGIN GENERATED DATA SCHEMA -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.guinnessthailand.com/#organization",
+      "name": "Pints of Bangkok",
+      "url": "https://www.guinnessthailand.com/",
+      "sameAs": [
+        "https://www.instagram.com/pintsofbangkok/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.guinnessthailand.com/#website",
+      "name": "Pints of Bangkok",
+      "url": "https://www.guinnessthailand.com/",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://www.guinnessthailand.com/#organization"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://www.guinnessthailand.com/#dataset",
+      "name": "Pints of Bangkok Guinness Price Dataset",
+      "description": "Regular Guinness Draught prices, happy hour deals, venue locations and price verification dates for active tracked venues in Bangkok and surrounding areas.",
+      "url": "https://www.guinnessthailand.com/pubs.html",
+      "creator": {
+        "@id": "https://www.guinnessthailand.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://www.guinnessthailand.com/#organization"
+      },
+      "dateModified": "2026-12-05",
+      "isAccessibleForFree": true,
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Bangkok and surrounding areas, Thailand"
+      },
+      "variableMeasured": [
+        "Regular Guinness Draught price (THB)",
+        "Happy hour price (THB)",
+        "Venue location",
+        "Price verification date"
+      ],
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "Venue data",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://www.guinnessthailand.com/pubs.json"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "Summary statistics",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://www.guinnessthailand.com/stats.json"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- END GENERATED DATA SCHEMA -->
 </head>
 
 <body class="site-nav-body">
@@ -243,7 +265,10 @@
     <div class="intro-col intro-col-wide">
       <h2 class="intro-heading">Bangkok Guinness Price Watch</h2>
       <p class="intro-small">
-        Track Guinness prices across Bangkok and spot the bars serving the best-value pint. For adults of legal drinking age. Enjoy the pint, but mind yourself.
+        <!-- BEGIN GENERATED PRICE SUMMARY -->
+Pints of Bangkok tracks 99 active venues in Bangkok and surrounding areas. The average recorded regular Guinness Draught price is ฿349, with a median of ฿340. Recorded prices range from ฿249 to ฿492, including restricted-access venues where listed. Data generated 2026-12-05. <a href="/pubs.html">Browse the pub directory and verification dates.</a>
+<!-- END GENERATED PRICE SUMMARY -->
+        For adults of legal drinking age. Enjoy the pint, but mind yourself.
       </p>
 
 <div id="chart-loading-controls" class="chart-controls" aria-hidden="true">
