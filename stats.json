@@ -1,0 +1,11 @@
+{
+  "currency": "THB",
+  "scope": "Active Bangkok venues with recorded regular Guinness Draught prices",
+  "pub_count": 99,
+  "cheapest_price_thb": 249,
+  "most_expensive_price_thb": 492,
+  "price_gap_thb": 243,
+  "average_price_thb": 349,
+  "median_price_thb": 340,
+  "source": "https://www.guinnessthailand.com/pubs.json"
+}

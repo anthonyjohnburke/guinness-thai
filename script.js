@@ -1090,6 +1090,7 @@ fetch(SHEET_URL)
   })
 
 .then(pubs => {
+  pubs = pubs.filter(p => String(p.status || "").trim().toLowerCase() === "active" && Number.isFinite(Number(p.price)) && Number(p.price) > 0);
   window.allPubs = pubs;
 
   const allPricedPubs = pubs
