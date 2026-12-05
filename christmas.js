@@ -46,7 +46,17 @@ const safeUrl = (value) => {
 };
 
 
-/* Convert spreadsheet prices to numbers */
+// Only use previews that are included in this release. Keep full menus unchanged.
+const menuPreviewFiles = new Set(["blackswan-2026.jpg", "deck-2026.jpg", "kai-2026.jpg", "londoner-2026.jpg", "oldenglish-2026.jpg", "oreillys-2026.jpg", "osheas-2026.jpg", "pjobrien-2026.jpg", "redlion-2026.jpg", "royaloak-2026.jpg", "scuffy-2026.jpg", "shakespeare-2026.jpg", "shen-2026.jpg", "sportsman-2026.jpg", "themesh.jpg", "tiger-2026.jpg"]);
+function menuPreviewUrl(image) {
+  if (!image) return '';
+  const url = new URL(image);
+  const name = url.pathname.split('/').pop();
+  if (url.origin !== location.origin || !url.pathname.startsWith('/images/christmas/') || !menuPreviewFiles.has(name)) return image;
+  return new URL('/images/christmas/previews/' + name + '.webp', location.origin).href;
+}
+
+
 
 const price = (value) => {
   const number = Number(
@@ -322,9 +332,12 @@ function render() {
         ? `
           <div class="card-menu-preview">
             <img
-              src="${esc(image)}"
+              src="${esc(menuPreviewUrl(image))}"
               alt="Christmas menu preview for ${esc(r.name)}"
-              loading="lazy"
+              loading="${i === 0 ? 'eager' : 'lazy'}"
+              fetchpriority="${i === 0 ? 'high' : 'auto'}"
+              onerror="this.onerror=null;this.src=this.dataset.fullMenu;"
+              data-full-menu="${esc(image)}"
             >
           </div>
 
