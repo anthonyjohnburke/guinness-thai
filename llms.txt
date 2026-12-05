@@ -8,6 +8,7 @@
 - [Pub dataset](https://www.guinnessthailand.com/pubs.json): Machine-readable venue-level data, including prices, locations and price verification dates.
 - [Pub directory](https://www.guinnessthailand.com/pubs.html): Human-readable static directory with individual venue prices and verification dates.
 - [Happy hour dataset](https://www.guinnessthailand.com/happy-hour.json): Machine-readable Guinness happy hour prices, savings, schedules, promotion conditions and venue verification dates.
+- [Christmas dinner dataset](https://www.guinnessthailand.com/christmas.json): Machine-readable Christmas Day 2026 dining guide, including course prices, buffet prices, menu descriptions, Guinness availability and original menu links.
 
 ## Website pages
 
