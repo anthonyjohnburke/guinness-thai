@@ -17,6 +17,7 @@
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 
+  <link rel="preconnect" href="https://opensheet.elk.sh" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -63,6 +64,13 @@
       upgrade-insecure-requests;
     "
   >
+
+  <!-- Start live data and the currently expected first preview in parallel. -->
+  <link rel="preload" as="image" href="../images/christmas/previews/shen-2026.jpg.webp?v=3" fetchpriority="high">
+  <script>
+    window.christmasEarlyRequest = fetch('https://opensheet.elk.sh/1FENGaj61vr2_6BWbqnYL7k6lkANGIdcBpRciPQU3SOI/ChristmasDinners')
+      .then(response => ({ response }), error => ({ error }));
+  </script>
 
   <script
     async
@@ -328,7 +336,7 @@
   <!-- CHRISTMAS PAGE JAVASCRIPT -->
 
   <script
-    src="../christmas.js?v=20261205-2"
+    src="../christmas.js?v=20261205-3"
     defer
   ></script>
 
