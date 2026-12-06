@@ -532,67 +532,37 @@ function keepPopupInView(popup) {
 }
 
 function buildPopupHTML(pub, safeLink) {
+  const regular = Number(String(pub.price || "").replace(/,/g, ""));
+  const happy = Number(String(pub.happy_hour_price || "").replace(/,/g, ""));
+  const hasHappy = Number.isFinite(happy) && happy > 0;
+  const saving = regular - happy;
+  const distance = Number(pub.station_distance);
   return `
   <div class="popup-card modern">
-
     <div class="popup-header">
       ${pub.type ? `<div class="popup-meta">${escapeHTML(pub.type)}</div>` : ""}
       <div class="popup-title-text">${escapeHTML(pub.name || "")}</div>
     </div>
-
     <div class="popup-body">
-
-      ${pub.price ? `
-        <div class="popup-row price-row">
-          <span class="popup-label">GUINNESS</span>
-          <span class="price-divider"></span>
-          <span class="popup-value">฿${escapeHTML(pub.price)}</span>
-        </div>
-      ` : `
-        <div class="popup-row">
-          <span class="popup-label">Guinness</span>
-          <span class="popup-value">Under investigation</span>
-        </div>
-      `}
-
-     ${pub.happy_hour_price && String(pub.happy_hour_price).toLowerCase() !== "n/a" ? `
-  <div class="popup-row price-row happy-row">
-    <span class="popup-label popup-label-happy">HAPPY HOUR</span>
-    <span class="price-divider price-divider-happy"></span>
-    <span class="popup-value popup-value-happy">
-      ฿${escapeHTML(pub.happy_hour_price)}
-    </span>
-  </div>
-` : ""}
-
-      ${pub.special ? `
-        <div class="popup-row popup-special">
-          <div class="popup-special-label">★</div>
-          <div class="popup-special-text">${escapeHTML(pub.special)}</div>
-        </div>
-      ` : ""}
-
-     ${pub.nearest_station ? `
-<div class="popup-row popup-nearest">
-
-  <div class="popup-nearest-label">
-    NEAREST<br>STATION
-  </div>
-
-  <div class="popup-nearest-text">
-    ${escapeHTML(pub.nearest_station)}
-    ${pub.station_distance ? `<br><span class="popup-nearest-distance">${
-      Number(pub.station_distance) >= 1000
-        ? (Number(pub.station_distance) / 1000).toFixed(1) + " km"
-        : Number(pub.station_distance) + " m"
-    }</span>` : ""}
-  </div>
-
-</div>
-` : ""}
-
+      <div class="popup-row price-row">
+        <span class="popup-label">GUINNESS</span>
+        <span class="popup-value">${pub.price ? `฿${escapeHTML(pub.price)}` : "Under investigation"}</span>
+      </div>
+      ${hasHappy ? `<div class="popup-row price-row happy-row">
+        <span class="popup-label">HAPPY HOUR</span>
+        <span class="popup-value">฿${escapeHTML(pub.happy_hour_price)}</span>
+      </div>` : ""}
+      ${pub.special || (hasHappy && Number.isFinite(regular) && saving > 0) ? `
+        <div class="popup-offer-details">
+          ${pub.special ? `<span>${escapeHTML(pub.special)}</span>` : ""}
+          ${hasHappy && Number.isFinite(regular) && saving > 0 ? `<span class="popup-saving">Save ฿${Number(saving.toFixed(2))} (${Math.round(saving / regular * 100)}%)</span>` : ""}
+        </div>` : ""}
+      ${pub.nearest_station ? `<div class="popup-nearest">
+        <div class="popup-nearest-label">NEAREST STATION</div>
+        <div class="popup-station-line"><span>${escapeHTML(pub.nearest_station)}</span>
+        ${pub.station_distance && Number.isFinite(distance) && distance >= 0 ? `<span class="popup-nearest-distance">${distance >= 1000 ? (distance / 1000).toFixed(1) + " km" : distance + " m"}</span>` : ""}</div>
+      </div>` : ""}
     </div>
-
     <div class="popup-actions">
       ${safeLink
         ? `<a href="${safeLink}" target="_blank" rel="noopener noreferrer" data-pub-link="${escapeHTML(pub.name || 'unknown')}">View Pub →</a>`
@@ -978,6 +948,7 @@ map.on('click', 'pubs-layer', (e) => {
   }
 
   const popup = new mapboxgl.Popup({
+    className: "pub-editorial-popup",
   offset: window.innerWidth <= 768
     ? {
         bottom: [0, -12]
@@ -1138,7 +1109,7 @@ setTimeout(() => {
     activePopup.remove();
   }
 
-  activePopup = new mapboxgl.Popup({ offset: 10 });
+  activePopup = new mapboxgl.Popup({ offset: 10, className: "pub-editorial-popup", maxWidth: "320px" });
 
   activePopup
   .setLngLat([lon, lat])
