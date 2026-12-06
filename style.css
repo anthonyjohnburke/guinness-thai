@@ -1638,13 +1638,15 @@ input, button {
 }
 
 .pub-meta a {
-  color: #d4af37;
-  text-decoration: none;
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: rgba(255,255,255,0.45);
+  text-underline-offset: 3px;
   font-weight: 500;
 }
 
 .pub-meta a:hover {
-  color: #f2d47a;
+  color: #fff;
   text-decoration: underline;
 }
 
@@ -1656,7 +1658,7 @@ input, button {
 }
 
 .happy-price {
-    color: #d4af37;
+    color: #fff;
     font-weight: 700;
 }
 
@@ -1696,7 +1698,7 @@ input, button {
 }
 
 .price-line .value.gold {
-    color: #d4af37;
+    color: #fff;
     font-size: 1em;
 }
 
