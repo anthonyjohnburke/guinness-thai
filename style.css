@@ -3596,12 +3596,12 @@ transform: translateY(-1px);
   transform: translateY(12px);
   pointer-events: none;
 }
-}
+
 /* ==========================================================
    MOBILE STAGE 1: chart-first, map on demand
    Desktop styles are unchanged.
    ========================================================== */
-@media (max-width: 768px) {
+
   #intro > #map-section {
     width: 100%;
     padding: 0;
@@ -3683,13 +3683,13 @@ transform: translateY(-1px);
   #mobile-faq-section, #mobile-contact-section { width: 100%; box-sizing: border-box; }
   #mobile-footer-section { margin-bottom: 16px; }
   #mobile-footer-section .mobile-collapse-content { text-align: left; }
-}
+
 
 /* ==========================================================
    MOBILE STAGE 3: compact filters, lists and information panels
    Desktop unchanged.
    ========================================================== */
-@media (max-width: 768px) {
+
   #intro > .area-filter-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 9px;
@@ -3814,13 +3814,13 @@ transform: translateY(-1px);
     margin-top: 14px;
     text-align: center;
   }
-}
+
 
 /* ==========================================================
    MOBILE STAGE 5: one-line chart legend and tighter filter/search gap.
    Desktop styles remain unchanged.
    ========================================================== */
-@media (max-width: 768px) {
+
   #price-chart .chart-key {
     font-size: clamp(8px, 2.35vw, 11px);
     line-height: 1.25;
@@ -3836,18 +3836,18 @@ transform: translateY(-1px);
     margin-top: 0;
     padding-top: 0;
   }
-}
+
 
 /* Stage 6: tighter spacing between stacked intro columns on mobile */
-@media (max-width: 768px) {
+
   #intro {
     gap: 20px;
   }
-}
+
 
 /* STAGE 8: Prevent iOS Safari auto-zoom on pub search focus.
    iOS zooms the visual viewport when an input font is below 16px. */
-@media (max-width: 768px) {
+
   #intro > .pub-search-wrap #pub-search {
     font-size: 16px;
   }
@@ -3917,13 +3917,13 @@ transform: translateY(-1px);
     box-sizing: border-box;
   }
   #intro > .pub-search-wrap #pub-search { width: 100%; font-size: 16px; }
-}
+
 
 /* ==========================================================
    STAGE 9 REFINEMENT: equal-width mobile stack, 15px spacing
    Based on the latest user-edited files. Desktop unchanged.
    ========================================================== */
-@media (max-width: 768px) {
+
   /* One shared 32px side inset for all six buttons and the green panel. */
   #mobile-story-section {
     width: calc(100vw - 64px);
@@ -4003,10 +4003,10 @@ transform: translateY(-1px);
     max-width: none;
     box-sizing: border-box;
   }
-}
+
 
 /* Mobile refinements — consolidated in original cascade order */
-@media (max-width: 768px) {
+
   /* Mobile: consistent ranking, happy hour and promotions buttons */
   .mobile-list-toggle,
   #toggle-chart-btn,
@@ -4069,28 +4069,28 @@ transform: translateY(-1px);
     background: transparent;
     border: none;
   }
-}
 
-@media (max-width: 768px) {
+
+
   .area-pill {
     padding: 5px 14px;
     font-size: 13px;
   }
-}
+
 
 
 /* Prevent mobile banners shifting during initial data load */
-@media (max-width: 768px) {
+
   .floating-banner-group:not(.banners-ready) {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
     transition: none;
   }
-}
+
 
 /* Mobile: hide area filters until the map is loaded */
-@media (max-width: 768px) {
+
   #area-filter-strip {
     display: none;
   }
@@ -4136,10 +4136,10 @@ transform: translateY(-1px);
     width: 18px;
     height: 18px;
   }
-}
+
 
 /* Mobile: consistent spacing between main content sections */
-@media (max-width: 768px) {
+
   #happy-hour {
     margin-bottom: 55px;
   }
@@ -4200,11 +4200,11 @@ transform: translateY(-1px);
     padding-left: 14px;
     padding-right: 14px;
   }
-}
+
 
 
 /* Mobile refinement V1 — compact statistics and secondary navigation. */
-@media (max-width: 768px) {
+
   #top-stats .stat-card:nth-child(n/**/+4) { display: none; }
   #top-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   #top-stats .stat-card:nth-child(-n/**/+3) { grid-column: auto; min-width: 0; }
@@ -4262,10 +4262,10 @@ transform: translateY(-1px);
   .chart-loading-bar { height: 100%; background: #302a1c; border-radius: 5px; }
   .chart-loading-price { display: inline-block; width: 34px; height: 11px; border-radius: 3px; background: #252525; }
   #price-chart[aria-busy="true"] ~ #toggle-chart-btn { pointer-events: none; }
-}
+
 
 /* Leave room below an expanded mobile footer for the fixed banners. */
-@media (max-width: 768px) {
+
   #footer:has(#mobile-footer-section.is-open) { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
 }
 
@@ -4420,10 +4420,10 @@ transform: translateY(-1px);
   .insight-strip > .mobile-collapse:not(.is-open) > .mobile-collapse-toggle { height: 100%; }
   #suggest-section > .mobile-collapse > .mobile-collapse-toggle span,
   .insight-strip > .mobile-collapse > .mobile-collapse-toggle span { flex: none; }
-}
+
 
 /* Mobile secondary controls V2: alternating thirds, single-line labels. */
-@media (max-width: 768px) {
+
   #suggest-section { grid-template-columns: minmax(0,1fr) minmax(0,2fr); margin-top: 8px; }
   .insight-strip { grid-template-columns: minmax(0,2fr) minmax(0,1fr); }
   #suggest-section > .mobile-collapse > .mobile-collapse-toggle,
@@ -4448,16 +4448,16 @@ transform: translateY(-1px);
   #intro > .intro-col-wide > .intro-heading:first-child {
     margin-top: 16px;
   }
-}
+
 
 /* Mobile typography: smaller headline figures and consistent section headings. */
-@media (max-width: 768px) {
+
   #top-stats .stat-number { font-size: 1.75rem; }
   .intro-heading { font-size: 1.75rem; }
-}
+
 
 /* Mobile: compact count and value legend on a single row. */
-@media (max-width: 768px) {
+
   #chart-controls, #chart-loading-controls { row-gap: 8px; }
   #chart-controls .chart-meta, #chart-loading-controls .chart-meta {
     flex-wrap: nowrap;
@@ -4484,10 +4484,10 @@ transform: translateY(-1px);
     font-size: clamp(10px, 2.8vw, 12px);
   }
   #price-chart .chart-key { display: none; }
-}
+
 
 /* Mobile chart controls: compact search, filters and single-line legend. */
-@media (max-width: 768px) {
+
   #chart-controls, #chart-loading-controls { gap: 8px; margin-top: 16px; }
   #chart-controls #chart-search { height: 40px; min-height: 40px; padding: 8px 12px; font-size: 16px; }
   #chart-loading-controls .chart-loading-search { height: 40px; }
@@ -4514,10 +4514,10 @@ transform: translateY(-1px);
   #chart-controls .chart-meta, #chart-loading-controls .chart-meta {
     margin-top: 24px;
   }
-}
+
 
 /* Mobile map invitation: separate the chart from the map. */
-@media (max-width: 768px) {
+
   #intro .mobile-chart-map-divider { margin: 32px 0 72px; }
   #intro .mobile-map-panel {
     box-sizing: border-box; width: 100%; margin: 0 0 32px;
@@ -4528,10 +4528,10 @@ transform: translateY(-1px);
   #intro .mobile-map-panel p { margin: 0 0 16px; color: #aaa; font-size: .875rem; line-height: 1.5; }
   #intro .mobile-map-panel #mobile-load-map { width: 100%; max-width: none; margin: 0; }
   #intro .mobile-map-panel:not(:has(#mobile-load-map)) { display: none; }
-}
+
 
 /* Mobile expanded information panels: preserve the collapsed thirds grid. */
-@media (max-width: 768px) {
+
   #suggest-section:has(> #mobile-story-section.is-open, > #mobile-nearby-section.is-open) > :is(#mobile-story-section, #mobile-nearby-section),
   .insight-strip:has(> #mobile-contact-section.is-open, > #mobile-faq-section.is-open) > :is(#mobile-contact-section, #mobile-faq-section) {
     grid-column: 1 / -1;
@@ -4563,10 +4563,10 @@ transform: translateY(-1px);
     border-color: var(--pob-accent-green); background-color: #1b2813; color: #fff;
   }
   #mobile-nearby-section #radius-select { color-scheme: dark; }
-}
+
 
 /* Mobile inner actions: centre labels and reveal the full About story. */
-@media (max-width: 768px) {
+
   #mobile-barstool-section .contact-link,
   #mobile-faq-section .contact-link,
   #mobile-contact-section .contact-link,
