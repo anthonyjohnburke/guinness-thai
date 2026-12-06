@@ -602,7 +602,7 @@ line-height: 1.25;
 }
 
 .bar-wrap {
-    width: 100%;
+    width: 90%;
     background: rgba(255,255,255,0.09);
     border-radius: 5px;
     height: 9px;
@@ -611,9 +611,9 @@ line-height: 1.25;
 }
 
 .bar-price {
-    font-size: 1em;
+    font-size: 1.1em;
     font-weight: bold;
-    color: rgba(255,255,255,0.8);
+    color: #ffffff;
     white-space: nowrap;
     text-align: right;
     justify-self: end;
@@ -628,7 +628,7 @@ line-height: 1.25;
 
 .bar {
     height: 100%;
-    background: #d4af37;
+    background: #8bc34a;
     width: 0;
     border-radius: 5px;
     transition: filter 0.2s ease;
@@ -2868,12 +2868,12 @@ text-align-last: center;
     }
 
     .bar-wrap {
-    width: 100%;
+    width: 90%;
     height: 7px;
     }
 
   .bar-price {
-  font-size: 1.1rem;
+  font-size: 1.21rem;
   font-weight: 700;
   min-width: 78px;
   display: flex;
@@ -4738,9 +4738,8 @@ body.radar-not-visible .christmas-banner {
   box-shadow: none;
 }
 
-/* Verification price weights, without changing the dot footprint. */
-.bar-price { font-weight: 600; font-variant-numeric: tabular-nums; }
-.bar-price:has(> .stale-dot) { font-weight: 400; }
+/* Consistent bold prices; verification freshness is indicated by the dots. */
+.bar-price { font-weight: 700; font-variant-numeric: tabular-nums; }
 
 /* Mobile secondary controls: paired buttons and chart/map separation. */
 .mobile-chart-map-divider { display: none; }
