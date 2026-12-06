@@ -3440,81 +3440,19 @@ transform: translateY(-1px);
    CHRISTMAS DINNERS BANNER
    ========================================================== */
 
-.christmas-banner {
-  position: fixed;
-  top: 132px;
-  left: 30px;
-  right: auto;
-  bottom: auto;
 
-  width: 420px;
-  max-width: calc(100vw - 60px);
 
-  z-index: 9000;
 
-  transition: opacity 0.25s ease;
-}
 
-.christmas-banner-link {
-  display: flex;
-  align-items: center;
-  gap: 14px;
 
-  width: 100%;
-  min-height: 0;
-  padding: 22px 18px;
-  box-sizing: border-box;
 
-  background: rgba(48, 27, 29, 0.96);
-  border: 1px solid #a83b42;
-  border-radius: 12px;
 
-  color: #fff;
-  text-align: left;
-  text-decoration: none;
 
-  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
 
-  transition:
-    background 0.2s ease,
-    border-color 0.2s ease;
-}
 
-.christmas-banner-link:hover,
-.christmas-banner-link:focus-visible {
-  background: #402124;
-  border-color: #d65a62;
-}
 
-.christmas-banner-copy {
-  min-width: 0;
-}
 
-.christmas-banner-copy strong {
-  display: block;
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.2;
-  color: #fff;
-}
 
-.christmas-banner-copy small {
-  display: block;
-  margin-top: 5px;
-  font-size: 0.85rem;
-  font-weight: 400;
-  line-height: 1.35;
-  color: #dfc8c8;
-}
-
-.christmas-banner-arrow {
-  margin-left: auto;
-  color: #d4af37;
-  font-size: 1.4rem;
-  font-weight: 700;
-  font-family: inherit;
-  line-height: 1;
-}
 
 /* ==========================================================
    VISIBILITY
@@ -3536,28 +3474,17 @@ transform: translateY(-1px);
 
 @media (min-width: 901px) {
 
-  .christmas-banner {
-    top: 132px;
-    left: 30px;
-    width: 420px;
-    max-width: calc(100vw - 60px);
-  }
+  
 
   /* Compact header: fallback position */
 
-  body.header-scrolled .christmas-banner {
-    top: 82px;
-  }
+  
 
   /* When Radar is hidden, Christmas takes its place */
 
-  body.radar-not-visible .christmas-banner {
-    top: 132px;
-  }
+  
 
-  body.header-scrolled.radar-not-visible .christmas-banner {
-    top: 82px;
-  }
+  
 }
 
 /* ==========================================================
@@ -3566,24 +3493,13 @@ transform: translateY(-1px);
 
 @media (min-width: 769px) and (max-width: 900px) {
 
-  .christmas-banner {
-    top: 132px;
-    left: 16px;
-    width: 420px;
-    max-width: calc(100vw - 32px);
-  }
+  
 
-  body.header-scrolled .christmas-banner {
-    top: 82px;
-  }
+  
 
-  body.radar-not-visible .christmas-banner {
-    top: 132px;
-  }
+  
 
-  body.header-scrolled.radar-not-visible .christmas-banner {
-    top: 82px;
-  }
+  
 }
 
 /* ==========================================================
@@ -3593,44 +3509,19 @@ transform: translateY(-1px);
 
 @media (max-width: 768px) {
 
-  .christmas-banner {
-    position: fixed;
+  
 
-    top: auto !important;
-    bottom: 72px;
+ 
 
-    left: 12px;
-    right: 12px;
 
-    width: auto;
-    max-width: none;
-  }
 
- .christmas-banner-link {
-  min-height: 48px;
-  padding: 10px 14px;
-  gap: 10px;
-  border-radius: 12px;
-}
 
-.christmas-banner-copy small {
-  display: none;
-}
 
-.christmas-banner-copy strong {
-    font-size: 0.82rem;
-    line-height: 1.2;
-}
 
-.christmas-banner-arrow {
-    font-size: 1rem;
-}
 
   /* Christmas moves down when Radar is hidden */
 
-body.radar-not-visible .christmas-banner {
-    bottom: 12px;
-  }
+
 }
 
 /* ==========================================================
@@ -3638,14 +3529,10 @@ body.radar-not-visible .christmas-banner {
    Same gentle movement as Happy Hour Radar
    ========================================================== */
 
-.christmas-banner.attention {
-  animation: radarAttention 0.8s ease;
-}
+
 
 @media (prefers-reduced-motion: reduce) {
-  .christmas-banner.attention {
-    animation: none;
-  }
+  
 }
 
 /* Mobile: keep Christmas and Radar together */
@@ -3685,9 +3572,7 @@ body.radar-not-visible .christmas-banner {
     margin: 0;
   }
 
-  .floating-banner-group .christmas-banner {
-    order: 1;
-  }
+  
 
   
 
