@@ -1582,5 +1582,21 @@
     "google_maps_url": "https://maps.app.goo.gl/UExK9KgWQaGgRsKu7",
     "venue_url": "https://www.instagram.com/brownsugarbangkok",
     "price_verified": "2026-12-04"
+  },
+  {
+    "name": "Pog Mahones",
+    "area": "Silom",
+    "type": "Irish Pub",
+    "guinness_draught": true,
+    "price_thb": 280,
+    "happy_hour_price_thb": null,
+    "special": null,
+    "nearest_station": "Saint Louis BTS",
+    "station_distance_metres": 823,
+    "latitude": 13.72334116,
+    "longitude": 100.5196368,
+    "google_maps_url": "https://maps.app.goo.gl/dfQPg7b6khEbH8MR8",
+    "venue_url": "https://www.instagram.com/pog.mahones.silom",
+    "price_verified": "2026-12-05"
   }
 ]
