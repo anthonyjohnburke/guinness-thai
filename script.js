@@ -524,8 +524,8 @@ function keepPopupInView(popup) {
 
     if (offsetX || offsetY) {
       map.panBy([offsetX, offsetY], {
-        duration: 450,
-        easing: t => t
+        duration: 850,
+        easing: t => t * t * (3 - 2 * t)
       });
     }
   }, 80);
@@ -761,8 +761,13 @@ const geojson = {
       center: INITIAL_VIEW.center,
       zoom: INITIAL_VIEW.zoom,
       ...(initialBounds ? { bounds, fitBoundsOptions: { padding: 80, maxZoom: 15 } } : {}),
-      projection: "mercator"
+      projection: "mercator",
+      dragPan: { linearity: 0.25, maxSpeed: 1000, deceleration: 3500 }
     });
+
+    // Gentler wheel and trackpad zoom; retain the existing unlock behaviour.
+    map.scrollZoom.setWheelZoomRate(1 / 750);
+    map.scrollZoom.setZoomRate(1 / 167);
 
      // Desktop: prevent accidental map zoom while scrolling the page
 if (window.innerWidth > 768) {
@@ -787,7 +792,7 @@ if (window.innerWidth <= 768) {
 
   if (unlockBtn) {
     unlockBtn.addEventListener("click", () => {
-      map.dragPan.enable();
+      map.dragPan.enable({ linearity: 0.25, maxSpeed: 1000, deceleration: 3500 });
       map.touchZoomRotate.enable();
 
       unlockBtn.style.display = "none";
@@ -842,7 +847,7 @@ class ResetControl {
       map.easeTo({
         center: INITIAL_VIEW.center,
         zoom: INITIAL_VIEW.zoom,
-        duration: 800
+        duration: 1500
       });
     };
 
@@ -966,7 +971,7 @@ map.on('click', 'pubs-layer', (e) => {
     map.easeTo({
       center: coordinates,
       zoom: Math.max(map.getZoom(), 14),
-      duration: 350,
+      duration: 850,
       padding: {
   top: 90,
   bottom: 160,
@@ -984,7 +989,7 @@ map.on('click', 'pubs-layer', (e) => {
 activePopup = popup;
 
 keepPopupInView(activePopup);
-    }, 220);
+    }, 850);
 
   } else {
 
@@ -1008,7 +1013,7 @@ keepPopupInView(activePopup);
 });
 
       if (!initialBounds && validCount > 1) {
-        map.fitBounds(bounds, { padding: 80, maxZoom: 15 });
+        map.fitBounds(bounds, { padding: 80, maxZoom: 15, duration: 1500 });
       }
     };
 
@@ -1101,7 +1106,7 @@ setTimeout(() => {
         map.easeTo({
           center: [lon, lat],
           zoom: 15,
-          duration: 900
+          duration: 1600
         });
 
        setTimeout(() => {
@@ -1118,7 +1123,7 @@ setTimeout(() => {
 
 keepPopupInView(activePopup);
 
-}, 700);
+}, 1600);
       }, 150);
     }
 async function zoomToArea(filteredPubs) {
@@ -1148,7 +1153,7 @@ async function zoomToArea(filteredPubs) {
     map.fitBounds(areaBounds, {
       padding: 90,
       maxZoom: 15,
-      duration: 800
+      duration: 1500
     });
   }
 }
