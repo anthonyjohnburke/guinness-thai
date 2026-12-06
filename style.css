@@ -5046,3 +5046,41 @@ body.radar-not-visible .christmas-banner {
   box-shadow: -8px 0 #e7efdf, 8px 0 #e7efdf;
   border-radius: 0;
 }
+
+/* Mobile homepage: consistent typography for text-based controls. */
+@media (max-width: 768px) {
+  #chart-controls #chart-search,
+  #chart-controls #chart-search::placeholder,
+  #chart-controls .chart-areas button,
+  #area-filter-strip .area-pill,
+  #area-filter-strip .area-pill.active,
+  #area-filter-strip .area-pill[data-area="all"],
+  #pub-search,
+  #pub-search::placeholder,
+  #radius-select {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+  }
+  #map-unlock-btn,
+  #intro .mobile-map-panel #mobile-load-map,
+  #mobile-load-map,
+  #toggle-chart-btn,
+  #toggle-featured-btn,
+  #happy-hour .happy-hour-actions > button,
+  #happy-hour .happy-hour-actions .radar-page-link,
+  #mobile-nearby-section #find-nearby-btn,
+  #mobile-story-section #toggle-featured-btn,
+  #mobile-barstool-section .contact-link,
+  #mobile-faq-section .contact-link,
+  #mobile-contact-section .contact-link,
+  #submit-btn,
+  #find-nearby-btn,
+  .contact-link,
+  .faq-contact-link,
+  .pub-editorial-popup .popup-actions a {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+  }
+}
