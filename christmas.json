@@ -6,7 +6,7 @@
   "date_generated": "2026-12-07",
   "guide_url": "https://www.guinnessthailand.com/christmas/",
   "source": "https://opensheet.elk.sh/1FENGaj61vr2_6BWbqnYL7k6lkANGIdcBpRciPQU3SOI/ChristmasDinners",
-  "venue_count": 16,
+  "venue_count": 18,
   "methodology": "Seasonal 2026 guide. Prices per person as listed; null means unspecified or not safely parsed. Original prices and menu conditions govern. Not live booking availability. Generation date is not a menu verification date.",
   "venues": [
     {
@@ -34,6 +34,32 @@
       "venue_url": "https://kai-bangkok.com/",
       "latitude": 13.72261096,
       "longitude": 100.5257446
+    },
+    {
+      "name": "O'Leary's",
+      "area": "Asoke",
+      "nearest_station": "Nana BTS",
+      "price_1_course_thb": null,
+      "price_2_course_thb": null,
+      "price_3_course_thb": null,
+      "price_buffet_thb": null,
+      "dinner_price_thb": null,
+      "kids_price_thb": null,
+      "original_prices": {
+        "price_1_course": "699++",
+        "price_2_course": null,
+        "price_3_course": null,
+        "price_buffet": null,
+        "dinner_price": "1499++",
+        "kids_price": null
+      },
+      "price_options": "4-course set menu ฿1,499++; à la carte mains ฿589–699++; foie gras upgrade ฿220",
+      "meal_summary": "Choice of appetizers and soups; roast turkey, honey-glazed ham, pan-seared cod, beef bourguignon or roast lamb; pumpkin pie, cheesecake, caramel custard or tiramisu.",
+      "guinness_draught": true,
+      "menu_image_url": "https://www.guinnessthailand.com/images/christmas/olearys-2026.jpg",
+      "venue_url": "https://lp-hospitality.com/",
+      "latitude": 13.73975246,
+      "longitude": 100.5584299
     },
     {
       "name": "O'Shea's",
@@ -190,6 +216,32 @@
       "venue_url": "https://www.bkmagazine.com/restaurant/black-swan-2/",
       "latitude": 13.7395,
       "longitude": 100.5599
+    },
+    {
+      "name": "The Clubhouse",
+      "area": "Asoke",
+      "nearest_station": "Asok BTS",
+      "price_1_course_thb": 890.0,
+      "price_2_course_thb": 1090.0,
+      "price_3_course_thb": 1200.0,
+      "price_buffet_thb": null,
+      "dinner_price_thb": 1200.0,
+      "kids_price_thb": 600.0,
+      "original_prices": {
+        "price_1_course": "890",
+        "price_2_course": "1090",
+        "price_3_course": "1200",
+        "price_buffet": null,
+        "dinner_price": "1200",
+        "kids_price": "600"
+      },
+      "price_options": "Main course ฿890; 2 courses ฿1,090; 3 courses ฿1,200",
+      "meal_summary": "Pumpkin soup, chicken liver pâté or shrimp cocktail; roast turkey, sirloin steak or pan-fried salmon with traditional Christmas trimmings; blueberry cheesecake, Christmas pudding with custard or mince pies with vanilla ice cream.",
+      "guinness_draught": true,
+      "menu_image_url": "https://www.guinnessthailand.com/images/christmas/clubhouse-2026.jpeg",
+      "venue_url": "https://www.theclubhousebangkok.com/",
+      "latitude": 13.73861291,
+      "longitude": 100.5629722
     },
     {
       "name": "The Deck Bangkok",
