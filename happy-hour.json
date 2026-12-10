@@ -2,7 +2,7 @@
   "publisher": "Pints of Bangkok",
   "currency": "THB",
   "timezone": "Asia/Bangkok",
-  "date_generated": "2026-12-10",
+  "date_generated": "2026-12-11",
   "source": "https://www.guinnessthailand.com/pubs.json",
   "radar_url": "https://www.guinnessthailand.com/happy-hour/",
   "methodology": "Active venues with positive regular and happy hour prices. Original special text governs days, times and conditions. Null schedule fields mean unspecified or not safely parsed; not a live availability feed. Price verification dates are venue-specific, not necessarily offer-specific.",
