@@ -13,7 +13,7 @@
     "longitude": 100.5599,
     "google_maps_url": "https://maps.app.goo.gl/9iHoUtwGiwgukuxXA",
     "venue_url": "https://www.bkmagazine.com/restaurant/black-swan-2/",
-    "price_verified": "2026-12-04"
+    "price_verified": "2026-12-12"
   },
   {
     "name": "The Red Lion",
@@ -29,7 +29,7 @@
     "longitude": 100.5576509,
     "google_maps_url": "https://maps.app.goo.gl/kXmf2i7W8XCnQumZ8",
     "venue_url": "https://www.instagram.com/theredlionbangkok/",
-    "price_verified": "2026-11-14"
+    "price_verified": "2026-12-12"
   },
   {
     "name": "The Blarney Stone",
@@ -45,7 +45,7 @@
     "longitude": 100.5531211,
     "google_maps_url": "https://maps.app.goo.gl/mYm1FFVSMXHGY1MJ7",
     "venue_url": "https://www.theblarneystonebangkok.com/",
-    "price_verified": "2026-12-04"
+    "price_verified": "2026-12-12"
   },
   {
     "name": "Leks Last Stand",
@@ -77,7 +77,7 @@
     "longitude": 100.5629483,
     "google_maps_url": "https://maps.app.goo.gl/Ws5zceEc5zX3vQy98",
     "venue_url": "http://scruffymurphysbangkok.com/",
-    "price_verified": "2026-12-04"
+    "price_verified": "2026-12-12"
   },
   {
     "name": "Robin Hood",
@@ -109,7 +109,7 @@
     "longitude": 100.5683532,
     "google_maps_url": "https://maps.app.goo.gl/tCuZpJdksXSWZav27",
     "venue_url": "https://www.osheasbkk.com/",
-    "price_verified": "2026-12-04"
+    "price_verified": "2026-12-12"
   },
   {
     "name": "Fitzgeralds",
@@ -141,7 +141,7 @@
     "longitude": 100.553052,
     "google_maps_url": "https://maps.app.goo.gl/RKEhQ3veE7M8Qe3t7",
     "venue_url": "http://www.chequersbangkok.com/",
-    "price_verified": "2026-11-14"
+    "price_verified": "2026-12-12"
   },
   {
     "name": "PJ O’Brien’s / the Globe",
@@ -221,7 +221,7 @@
     "longitude": 100.5639354,
     "google_maps_url": "https://maps.app.goo.gl/CTGpJMcgd7fLXWha6",
     "venue_url": "https://www.theupperdecksportsbar.com/",
-    "price_verified": "2026-12-04"
+    "price_verified": "2026-12-12"
   },
   {
     "name": "O'Leary's",
@@ -269,7 +269,7 @@
     "longitude": 100.5629722,
     "google_maps_url": "https://maps.app.goo.gl/7DxGQFhrQwctg9Mb6",
     "venue_url": "https://www.theclubhousebangkok.com/",
-    "price_verified": "2026-12-04"
+    "price_verified": "2026-12-12"
   },
   {
     "name": "The British Club (members)",
@@ -413,7 +413,7 @@
     "longitude": 100.5558365,
     "google_maps_url": "https://maps.app.goo.gl/2EMoMpLHes1p8drb8",
     "venue_url": "https://www.instagram.com/thegamebkk/",
-    "price_verified": "2026-11-14"
+    "price_verified": "2026-12-12"
   },
   {
     "name": "The Royal Oak",
@@ -429,7 +429,7 @@
     "longitude": 100.5684767,
     "google_maps_url": "https://maps.app.goo.gl/bZ2w8zXtmMQcvnEGA",
     "venue_url": "https://www.instagram.com/royaloakbkk/",
-    "price_verified": "2026-12-04"
+    "price_verified": "2026-12-12"
   },
   {
     "name": "Hemingway's",
@@ -861,7 +861,7 @@
     "longitude": 100.5885134,
     "google_maps_url": "https://maps.app.goo.gl/DW6EkKkzVTVdiCR57",
     "venue_url": "https://www.instagram.com/tubabkk/",
-    "price_verified": "2026-11-29"
+    "price_verified": "2026-12-12"
   },
   {
     "name": "Whisgars",
@@ -1598,5 +1598,21 @@
     "google_maps_url": "https://maps.app.goo.gl/dfQPg7b6khEbH8MR8",
     "venue_url": "https://www.instagram.com/pog.mahones.silom",
     "price_verified": "2026-12-05"
+  },
+  {
+    "name": "Bottle Rockets Bar",
+    "area": "Silom",
+    "type": "International",
+    "guinness_draught": true,
+    "price_thb": 330,
+    "happy_hour_price_thb": null,
+    "special": null,
+    "nearest_station": "Si Lom MRT",
+    "station_distance_metres": 285,
+    "latitude": 13.73042694,
+    "longitude": 100.5340829,
+    "google_maps_url": "https://maps.app.goo.gl/nGbpZCJ7y8PtZzzV8",
+    "venue_url": "https://www.instagram.com/bottlerockets_bar",
+    "price_verified": "2026-12-12"
   }
 ]

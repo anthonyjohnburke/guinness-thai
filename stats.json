@@ -1,15 +1,15 @@
 {
   "currency": "THB",
   "scope": "Active Bangkok venues with recorded regular Guinness Draught prices",
-  "pub_count": 100,
+  "pub_count": 101,
   "cheapest_price_thb": 249,
   "most_expensive_price_thb": 492,
   "price_gap_thb": 243,
   "average_price_thb": 348,
-  "median_price_thb": 340.0,
+  "median_price_thb": 340,
   "source": "https://www.guinnessthailand.com/pubs.json",
-  "date_generated": "2026-12-11",
-  "date_modified": "2026-12-07",
+  "date_generated": "2026-12-12",
+  "date_modified": "2026-12-12",
   "publisher": "Pints of Bangkok",
   "methodology": "Active venues with a positive recorded regular price; verification dates are venue-specific."
 }

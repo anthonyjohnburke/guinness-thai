@@ -3,10 +3,10 @@
   "event_date": "2026-12-25",
   "currency": "THB",
   "timezone": "Asia/Bangkok",
-  "date_generated": "2026-12-11",
+  "date_generated": "2026-12-12",
   "guide_url": "https://www.guinnessthailand.com/christmas/",
   "source": "https://opensheet.elk.sh/1FENGaj61vr2_6BWbqnYL7k6lkANGIdcBpRciPQU3SOI/ChristmasDinners",
-  "venue_count": 18,
+  "venue_count": 19,
   "methodology": "Seasonal 2026 guide. Prices per person as listed; null means unspecified or not safely parsed. Original prices and menu conditions govern. Not live booking availability. Generation date is not a menu verification date.",
   "venues": [
     {
@@ -216,6 +216,32 @@
       "venue_url": "https://www.bkmagazine.com/restaurant/black-swan-2/",
       "latitude": 13.7395,
       "longitude": 100.5599
+    },
+    {
+      "name": "The Blue Boar",
+      "area": "Asoke",
+      "nearest_station": "Asok BTS",
+      "price_1_course_thb": null,
+      "price_2_course_thb": null,
+      "price_3_course_thb": 895.0,
+      "price_buffet_thb": null,
+      "dinner_price_thb": 895.0,
+      "kids_price_thb": null,
+      "original_prices": {
+        "price_1_course": null,
+        "price_2_course": null,
+        "price_3_course": "895",
+        "price_buffet": null,
+        "dinner_price": "895",
+        "kids_price": null
+      },
+      "price_options": "3-course Christmas dinner ฿895",
+      "meal_summary": "Smoked salmon with dill sauce, lettuce and capers; roast turkey and honey-glazed baked ham with traditional Christmas trimmings; Christmas pudding or mince fruit pies with brandy sauce and vanilla ice cream.",
+      "guinness_draught": false,
+      "menu_image_url": "https://www.guinnessthailand.com/images/christmas/blueboar-2026.png",
+      "venue_url": "https://blueboarbkk.com/",
+      "latitude": 13.73242307,
+      "longitude": 100.562888
     },
     {
       "name": "The Clubhouse",
