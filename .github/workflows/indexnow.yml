@@ -1,0 +1,40 @@
+
+name: Notify IndexNow
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notify-indexnow:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'github-pages')
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Submit published pages to IndexNow
+        continue-on-error: true
+        run: |
+          curl --fail-with-body \
+            --retry 2 \
+            --max-time 60 \
+            --request POST \
+            "https://api.indexnow.org/indexnow" \
+            --header "Content-Type: application/json; charset=utf-8" \
+            --data '{
+              "host": "www.guinnessthailand.com",
+              "key": "6146d4b210b6495d82cb8092130eca76",
+              "keyLocation": "https://www.guinnessthailand.com/6146d4b210b6495d82cb8092130eca76.txt",
+              "urlList": [
+                "https://www.guinnessthailand.com/",
+                "https://www.guinnessthailand.com/pubs.html",
+                "https://www.guinnessthailand.com/happy-hour/",
+                "https://www.guinnessthailand.com/christmas/"
+              ]
+            }'
