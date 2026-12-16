@@ -3,10 +3,10 @@
   "event_date": "2026-12-25",
   "currency": "THB",
   "timezone": "Asia/Bangkok",
-  "date_generated": "2026-12-15",
+  "date_generated": "2026-12-16",
   "guide_url": "https://www.guinnessthailand.com/christmas/",
   "source": "https://opensheet.elk.sh/1FENGaj61vr2_6BWbqnYL7k6lkANGIdcBpRciPQU3SOI/ChristmasDinners",
-  "venue_count": 19,
+  "venue_count": 20,
   "methodology": "Seasonal 2026 guide. Prices per person as listed; null means unspecified or not safely parsed. Original prices and menu conditions govern. Not live booking availability. Generation date is not a menu verification date.",
   "venues": [
     {
@@ -502,6 +502,32 @@
       "venue_url": "https://sportsbarbangkok.com/",
       "latitude": 13.74146829,
       "longitude": 100.5577659
+    },
+    {
+      "name": "The Upper Deck",
+      "area": "Phrom Phong",
+      "nearest_station": "Asok BTS",
+      "price_1_course_thb": null,
+      "price_2_course_thb": null,
+      "price_3_course_thb": null,
+      "price_buffet_thb": null,
+      "dinner_price_thb": 1750.0,
+      "kids_price_thb": null,
+      "original_prices": {
+        "price_1_course": null,
+        "price_2_course": null,
+        "price_3_course": null,
+        "price_buffet": null,
+        "dinner_price": "1750",
+        "kids_price": null
+      },
+      "price_options": "Christmas Day carvery ฿1,750 per person",
+      "meal_summary": "Potato and leek soup, shrimp, cold cuts, cheese, salad and smoked salmon; live carvery featuring Australian Angus prime rib, honey-baked ham and Butterball turkey with traditional sides; apple pie with vanilla ice cream and Christmas pudding with custard.",
+      "guinness_draught": true,
+      "menu_image_url": "https://www.guinnessthailand.com/images/christmas/upperdeck-2026.jpg",
+      "venue_url": "https://www.theupperdecksportsbar.com/",
+      "latitude": 13.73453343,
+      "longitude": 100.5639354
     }
   ]
 }
