@@ -29,7 +29,7 @@
     "longitude": 100.5576509,
     "google_maps_url": "https://maps.app.goo.gl/kXmf2i7W8XCnQumZ8",
     "venue_url": "https://www.instagram.com/theredlionbangkok/",
-    "price_verified": "2026-12-19"
+    "price_verified": "2026-12-20"
   },
   {
     "name": "The Blarney Stone",
@@ -61,7 +61,7 @@
     "longitude": 100.5563717,
     "google_maps_url": "https://maps.app.goo.gl/GaFrN1zdaLgX7bum7",
     "venue_url": "https://www.facebook.com/LeksLastandbar/",
-    "price_verified": "2026-11-14"
+    "price_verified": "2026-12-19"
   },
   {
     "name": "Scuffy Murphys",
@@ -77,7 +77,7 @@
     "longitude": 100.5629483,
     "google_maps_url": "https://maps.app.goo.gl/Ws5zceEc5zX3vQy98",
     "venue_url": "http://scruffymurphysbangkok.com/",
-    "price_verified": "2026-12-12"
+    "price_verified": "2026-12-22"
   },
   {
     "name": "Robin Hood",
@@ -173,7 +173,7 @@
     "longitude": 100.5786671,
     "google_maps_url": "https://maps.app.goo.gl/LARhhjadWSYfbncv7",
     "venue_url": "https://oldenglishpubbangkok.com/",
-    "price_verified": "2026-11-14"
+    "price_verified": "2026-12-19"
   },
   {
     "name": "Paddy Reilly’s",
@@ -205,7 +205,7 @@
     "longitude": 100.4984062,
     "google_maps_url": "https://maps.app.goo.gl/AeQbQ8ipZEXHigRC9",
     "venue_url": "https://www.facebook.com/mulligansirishbarkhaosan/",
-    "price_verified": "2026-11-11"
+    "price_verified": "2026-12-04"
   },
   {
     "name": "The Upper Deck",
@@ -237,7 +237,7 @@
     "longitude": 100.5584299,
     "google_maps_url": "https://maps.app.goo.gl/WaF2k52EFqnKLxiM6",
     "venue_url": "https://lp-hospitality.com/",
-    "price_verified": "2026-11-14"
+    "price_verified": "2026-12-19"
   },
   {
     "name": "O’Malley’s",
@@ -253,7 +253,7 @@
     "longitude": 100.5313003,
     "google_maps_url": "https://maps.app.goo.gl/1sXTyKq2Ts4eDThw6",
     "venue_url": "https://www.facebook.com/omalleysbkk",
-    "price_verified": "2026-11-11"
+    "price_verified": "2026-12-04"
   },
   {
     "name": "The Clubhouse",
@@ -301,7 +301,7 @@
     "longitude": 100.531522,
     "google_maps_url": "https://maps.app.goo.gl/PJkCdi143XvXapLF8",
     "venue_url": "https://www.facebook.com/ShenanigansBangkok",
-    "price_verified": "2026-11-19"
+    "price_verified": "2026-12-19"
   },
   {
     "name": "Hunter’s Garden",
@@ -445,7 +445,7 @@
     "longitude": 100.5564631,
     "google_maps_url": "https://maps.app.goo.gl/vCpW47rapQjXh8o69",
     "venue_url": "https://hemingwaybangkok.com/",
-    "price_verified": "2026-11-14"
+    "price_verified": "2026-12-04"
   },
   {
     "name": "O'glee",
@@ -477,14 +477,14 @@
     "longitude": 100.5491046,
     "google_maps_url": "https://maps.app.goo.gl/X7rTcDuvLSEpigtk6",
     "venue_url": "https://witchstavern.com",
-    "price_verified": "2026-11-11"
+    "price_verified": "2026-12-19"
   },
   {
     "name": "The Laughing Tiger",
     "area": "Phrom Phong",
     "type": "International",
     "guinness_draught": true,
-    "price_thb": 325,
+    "price_thb": 300,
     "happy_hour_price_thb": 285,
     "special": "Happy hour 11:00-19:00",
     "nearest_station": "Phrom Phong BTS",
@@ -493,7 +493,7 @@
     "longitude": 100.5681772,
     "google_maps_url": "https://maps.app.goo.gl/DyBbSf2Ph1GrC3xv9",
     "venue_url": "https://thelaughingtiger.squarespace.com/",
-    "price_verified": "2026-12-04"
+    "price_verified": "2026-12-22"
   },
   {
     "name": "The Penalty Spot",
@@ -525,7 +525,7 @@
     "longitude": 100.5566481,
     "google_maps_url": "https://maps.app.goo.gl/vYRnJhqhrTaXenN5A",
     "venue_url": "http://www.mullissportsbar.com/",
-    "price_verified": "2026-11-23"
+    "price_verified": "2026-12-04"
   },
   {
     "name": "Bang Bang Burgers",
@@ -653,7 +653,7 @@
     "longitude": 100.5853911,
     "google_maps_url": "https://maps.app.goo.gl/B3Jsm51rp749rMr49",
     "venue_url": "https://www.facebook.com/brewbkk/",
-    "price_verified": "2026-11-12"
+    "price_verified": "2026-12-19"
   },
   {
     "name": "Raan Chef Bush",
@@ -829,7 +829,7 @@
     "longitude": 100.5336136,
     "google_maps_url": "https://maps.app.goo.gl/Xyzwde4hgECqmWbB9",
     "venue_url": "https://www.roadhousebarbecue.com/",
-    "price_verified": "2026-11-01"
+    "price_verified": "2026-12-19"
   },
   {
     "name": "Black Cabin Bar",
