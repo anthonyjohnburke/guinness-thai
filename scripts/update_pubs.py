@@ -413,6 +413,127 @@ def build_happy_hours(pubs, generated):
             "offer_count": len(offers), "offers": offers}
 
 
+def build_enhanced_stats(pubs, happy, generated):
+    """Add machine-readable summaries without changing existing statistics."""
+    def venue_summary(pub):
+        return {key: pub.get(key) for key in (
+            "name", "area", "type", "price_thb", "price_verified",
+            "venue_url", "google_maps_url",
+        )}
+
+    def restricted(pub):
+        # The source currently identifies The British Club with "(members)"
+        # in its name. Do not exclude ordinary bars offering member discounts.
+        label = " ".join((pub.get("name") or "", pub.get("type") or ""))
+        return bool(re.search(
+            r"\(\s*members?\s*\)|\bmembers?[-\s]+only\b|"
+            r"\bprivate\s+(?:members'?\s+)?club\b",
+            label, re.I,
+        ))
+
+    def price_summary(group):
+        if not group:
+            return {"pub_count": 0, "cheapest_price_thb": None,
+                    "most_expensive_price_thb": None,
+                    "average_price_thb": None, "median_price_thb": None}
+        prices = [pub["price_thb"] for pub in group]
+        return {"pub_count": len(group), "cheapest_price_thb": min(prices),
+                "most_expensive_price_thb": max(prices),
+                "average_price_thb": math.floor(sum(prices) / len(prices) + 0.5),
+                "median_price_thb": median(prices)}
+
+    def cheapest(group, key, summarize):
+        price = min((pub[key] for pub in group), default=None)
+        return {"price_thb": price, "venues": [
+            summarize(pub) for pub in sorted(
+                (pub for pub in group if pub[key] == price),
+                key=lambda pub: (pub["name"].casefold(), pub.get("area") or ""),
+            )
+        ]}
+
+    excluded = [pub for pub in pubs if restricted(pub)]
+    eligible = [pub for pub in pubs if not restricted(pub)]
+    deals = [pub for pub in happy["offers"]
+             if pub["saving_thb"] > 0 and not restricted(pub)]
+
+    def offer_summary(pub):
+        return {**venue_summary(pub), **{key: pub.get(key) for key in (
+            "happy_hour_price_thb", "special", "start_time", "end_time",
+            "applicable_days", "saving_thb",
+        )}}
+
+    areas = {}
+    for pub in pubs:
+        areas.setdefault(pub.get("area"), []).append(pub)
+    by_area = [
+        {"area": area, **price_summary(group)}
+        for area, group in sorted(areas.items(),
+                                  key=lambda item: (item[0] is None, (item[0] or "").casefold()))
+    ]
+
+    price_bands = []
+    for low, high in [(0, 249), (250, 299), (300, 349),
+                      (350, 399), (400, None)]:
+        count = sum(low <= pub["price_thb"] and
+                    (high is None or pub["price_thb"] <= high) for pub in pubs)
+        price_bands.append({"min_price_thb": low, "max_price_thb": high,
+                            "pub_count": count})
+
+    today = datetime.strptime(generated, "%Y-%m-%d").date()
+    ages = {"verified_0_30_days": 0, "verified_31_90_days": 0,
+            "verified_over_90_days": 0, "missing_date": 0,
+            "invalid_or_future_date": 0}
+    dates = []
+    for pub in pubs:
+        raw = pub.get("price_verified")
+        if not raw:
+            ages["missing_date"] += 1
+            continue
+        try:
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw):
+                raise ValueError("Expected ISO date")
+            verified = datetime.strptime(raw, "%Y-%m-%d").date()
+        except ValueError:
+            ages["invalid_or_future_date"] += 1
+            continue
+        age = (today - verified).days
+        if age < 0:
+            ages["invalid_or_future_date"] += 1
+            continue
+        dates.append(verified)
+        bucket = ("verified_0_30_days" if age <= 30 else
+                  "verified_31_90_days" if age <= 90 else "verified_over_90_days")
+        ages[bucket] += 1
+
+    return {
+        "stats_schema_version": 2,
+        "city": "Bangkok",
+        "country": "Thailand",
+        "geographic_scope": "Bangkok and surrounding areas",
+        "cheapest_excluding_members_only": {
+            **cheapest(eligible, "price_thb", venue_summary),
+            "eligible_pub_count": len(eligible),
+            "excluded_venues": [venue_summary(pub) for pub in excluded],
+            "methodology": "Excludes explicit membership-only or private-club labels in venue names or types. Public access is not independently verified; unlabelled restrictions may exist.",
+        },
+        "cheapest_happy_hour": {
+            **cheapest(deals, "happy_hour_price_thb", offer_summary),
+            "eligible_offer_count": len(deals),
+            "source": "https://www.guinnessthailand.com/happy-hour.json",
+            "methodology": "Lowest recorded happy hour price below regular price, excluding explicitly labelled members-only venues. Not a live availability claim; original special text governs conditions, including membership restrictions on offers. Verification dates refer to venue prices, not necessarily the offer.",
+        },
+        "area_statistics": by_area,
+        "price_distribution": price_bands,
+        "verification_freshness": {
+            "as_of": generated,
+            **ages,
+            "oldest_valid_verification_date": min(dates).isoformat() if dates else None,
+            "latest_valid_verification_date": max(dates).isoformat() if dates else None,
+            "methodology": "Age of recorded venue price verification in Bangkok calendar days. Missing, invalid and future dates are not counted as verified.",
+        },
+    }
+
+
 def publish(rows):
     pubs = [transform(row) for row in rows
             if text(row.get("name"))
@@ -451,6 +572,7 @@ def publish(rows):
             raise ValueError(f"Missing or duplicate homepage statistic: {key}")
     directory = build_html(pubs)
     happy = build_happy_hours(pubs, generated)
+    stats.update(build_enhanced_stats(pubs, happy, generated))
     for path, content in [(JSON_OUTPUT, json.dumps(pubs, ensure_ascii=False, indent=2) + "\n"),
                           (HAPPY_OUTPUT, json.dumps(happy, ensure_ascii=False, indent=2) + "\n"),
                           (STATS_OUTPUT, json.dumps(stats, ensure_ascii=False, indent=2) + "\n"),
