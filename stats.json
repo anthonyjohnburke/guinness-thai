@@ -11,5 +11,308 @@
   "date_generated": "2026-12-24",
   "date_modified": "2026-12-23",
   "publisher": "Pints of Bangkok",
-  "methodology": "Active venues with a positive recorded regular price; verification dates are venue-specific."
+  "methodology": "Active venues with a positive recorded regular price; verification dates are venue-specific.",
+  "stats_schema_version": 2,
+  "city": "Bangkok",
+  "country": "Thailand",
+  "geographic_scope": "Bangkok and surrounding areas",
+  "cheapest_excluding_members_only": {
+    "price_thb": 250,
+    "venues": [
+      {
+        "name": "Ball in Hand by Bunny",
+        "area": "Nana",
+        "type": "International",
+        "price_thb": 250,
+        "price_verified": "2026-11-22",
+        "venue_url": null,
+        "google_maps_url": "https://maps.app.goo.gl/FmZU3cWE6B9WE7Qz8"
+      },
+      {
+        "name": "The Sportsman",
+        "area": "Nana",
+        "type": "International",
+        "price_thb": 250,
+        "price_verified": "2026-12-23",
+        "venue_url": "https://sportsbarbangkok.com/",
+        "google_maps_url": "https://maps.app.goo.gl/UYKTCo9GN1fNCqsZA"
+      }
+    ],
+    "eligible_pub_count": 100,
+    "excluded_venues": [
+      {
+        "name": "The British Club (members)",
+        "area": "Silom",
+        "type": "British Pub",
+        "price_thb": 249,
+        "price_verified": "2026-12-04",
+        "venue_url": "https://www.britishclubbangkok.org/",
+        "google_maps_url": "https://maps.app.goo.gl/dvxiERbGTugt2GNA6"
+      }
+    ],
+    "methodology": "Excludes explicit membership-only or private-club labels in venue names or types. Public access is not independently verified; unlabelled restrictions may exist."
+  },
+  "cheapest_happy_hour": {
+    "price_thb": 234,
+    "venues": [
+      {
+        "name": "BKK CF",
+        "area": "On Nut",
+        "type": "International",
+        "price_thb": 374,
+        "price_verified": "2026-11-01",
+        "venue_url": "https://www.facebook.com/Bangkok.CF/",
+        "google_maps_url": "https://maps.app.goo.gl/jGjqyk5ygwnwfbm3A",
+        "happy_hour_price_thb": 234,
+        "special": "Happy hour 08:00-19:00",
+        "start_time": "08:00",
+        "end_time": "19:00",
+        "applicable_days": null,
+        "saving_thb": 140
+      }
+    ],
+    "eligible_offer_count": 32,
+    "source": "https://www.guinnessthailand.com/happy-hour.json",
+    "methodology": "Lowest recorded happy hour price below regular price, excluding explicitly labelled members-only venues. Not a live availability claim; original special text governs conditions, including membership restrictions on offers. Verification dates refer to venue prices, not necessarily the offer."
+  },
+  "area_statistics": [
+    {
+      "area": "Ari",
+      "pub_count": 4,
+      "cheapest_price_thb": 315,
+      "most_expensive_price_thb": 395,
+      "average_price_thb": 353,
+      "median_price_thb": 350.0
+    },
+    {
+      "area": "Asoke",
+      "pub_count": 11,
+      "cheapest_price_thb": 260,
+      "most_expensive_price_thb": 414,
+      "average_price_thb": 341,
+      "median_price_thb": 359
+    },
+    {
+      "area": "Bang Chak",
+      "pub_count": 1,
+      "cheapest_price_thb": 275,
+      "most_expensive_price_thb": 275,
+      "average_price_thb": 275,
+      "median_price_thb": 275
+    },
+    {
+      "area": "Bangna",
+      "pub_count": 1,
+      "cheapest_price_thb": 269,
+      "most_expensive_price_thb": 269,
+      "average_price_thb": 269,
+      "median_price_thb": 269
+    },
+    {
+      "area": "Chatuchak",
+      "pub_count": 1,
+      "cheapest_price_thb": 299,
+      "most_expensive_price_thb": 299,
+      "average_price_thb": 299,
+      "median_price_thb": 299
+    },
+    {
+      "area": "Chinatown",
+      "pub_count": 2,
+      "cheapest_price_thb": 480,
+      "most_expensive_price_thb": 492,
+      "average_price_thb": 486,
+      "median_price_thb": 486.0
+    },
+    {
+      "area": "Chit Lom",
+      "pub_count": 1,
+      "cheapest_price_thb": 432,
+      "most_expensive_price_thb": 432,
+      "average_price_thb": 432,
+      "median_price_thb": 432
+    },
+    {
+      "area": "Ekamai",
+      "pub_count": 4,
+      "cheapest_price_thb": 299,
+      "most_expensive_price_thb": 397,
+      "average_price_thb": 348,
+      "median_price_thb": 347.5
+    },
+    {
+      "area": "Khao San",
+      "pub_count": 3,
+      "cheapest_price_thb": 295,
+      "most_expensive_price_thb": 380,
+      "average_price_thb": 327,
+      "median_price_thb": 305
+    },
+    {
+      "area": "Khlong San",
+      "pub_count": 2,
+      "cheapest_price_thb": 275,
+      "most_expensive_price_thb": 299,
+      "average_price_thb": 287,
+      "median_price_thb": 287.0
+    },
+    {
+      "area": "Muang Thong Thani",
+      "pub_count": 1,
+      "cheapest_price_thb": 440,
+      "most_expensive_price_thb": 440,
+      "average_price_thb": 440,
+      "median_price_thb": 440
+    },
+    {
+      "area": "Nana",
+      "pub_count": 21,
+      "cheapest_price_thb": 250,
+      "most_expensive_price_thb": 440,
+      "average_price_thb": 337,
+      "median_price_thb": 340
+    },
+    {
+      "area": "Nonthaburi",
+      "pub_count": 1,
+      "cheapest_price_thb": 290,
+      "most_expensive_price_thb": 290,
+      "average_price_thb": 290,
+      "median_price_thb": 290
+    },
+    {
+      "area": "Old Town",
+      "pub_count": 1,
+      "cheapest_price_thb": 280,
+      "most_expensive_price_thb": 280,
+      "average_price_thb": 280,
+      "median_price_thb": 280
+    },
+    {
+      "area": "On Nut",
+      "pub_count": 2,
+      "cheapest_price_thb": 374,
+      "most_expensive_price_thb": 395,
+      "average_price_thb": 385,
+      "median_price_thb": 384.5
+    },
+    {
+      "area": "Phaya Thai",
+      "pub_count": 1,
+      "cheapest_price_thb": 299,
+      "most_expensive_price_thb": 299,
+      "average_price_thb": 299,
+      "median_price_thb": 299
+    },
+    {
+      "area": "Phloen Chit",
+      "pub_count": 2,
+      "cheapest_price_thb": 374,
+      "most_expensive_price_thb": 444,
+      "average_price_thb": 409,
+      "median_price_thb": 409.0
+    },
+    {
+      "area": "Phra Khanong",
+      "pub_count": 4,
+      "cheapest_price_thb": 260,
+      "most_expensive_price_thb": 390,
+      "average_price_thb": 318,
+      "median_price_thb": 310.0
+    },
+    {
+      "area": "Phrom Phong",
+      "pub_count": 11,
+      "cheapest_price_thb": 295,
+      "most_expensive_price_thb": 456,
+      "average_price_thb": 352,
+      "median_price_thb": 330
+    },
+    {
+      "area": "Punnawithi",
+      "pub_count": 1,
+      "cheapest_price_thb": 320,
+      "most_expensive_price_thb": 320,
+      "average_price_thb": 320,
+      "median_price_thb": 320
+    },
+    {
+      "area": "Sathorn",
+      "pub_count": 8,
+      "cheapest_price_thb": 290,
+      "most_expensive_price_thb": 447,
+      "average_price_thb": 383,
+      "median_price_thb": 391.0
+    },
+    {
+      "area": "Silom",
+      "pub_count": 11,
+      "cheapest_price_thb": 249,
+      "most_expensive_price_thb": 490,
+      "average_price_thb": 338,
+      "median_price_thb": 339
+    },
+    {
+      "area": "Suan Luang",
+      "pub_count": 1,
+      "cheapest_price_thb": 407,
+      "most_expensive_price_thb": 407,
+      "average_price_thb": 407,
+      "median_price_thb": 407
+    },
+    {
+      "area": "Thon Buri",
+      "pub_count": 1,
+      "cheapest_price_thb": 380,
+      "most_expensive_price_thb": 380,
+      "average_price_thb": 380,
+      "median_price_thb": 380
+    },
+    {
+      "area": "Thonglor",
+      "pub_count": 5,
+      "cheapest_price_thb": 299,
+      "most_expensive_price_thb": 456,
+      "average_price_thb": 352,
+      "median_price_thb": 339
+    }
+  ],
+  "price_distribution": [
+    {
+      "min_price_thb": 0,
+      "max_price_thb": 249,
+      "pub_count": 1
+    },
+    {
+      "min_price_thb": 250,
+      "max_price_thb": 299,
+      "pub_count": 25
+    },
+    {
+      "min_price_thb": 300,
+      "max_price_thb": 349,
+      "pub_count": 32
+    },
+    {
+      "min_price_thb": 350,
+      "max_price_thb": 399,
+      "pub_count": 25
+    },
+    {
+      "min_price_thb": 400,
+      "max_price_thb": null,
+      "pub_count": 18
+    }
+  ],
+  "verification_freshness": {
+    "as_of": "2026-12-24",
+    "verified_0_30_days": 74,
+    "verified_31_90_days": 21,
+    "verified_over_90_days": 6,
+    "missing_date": 0,
+    "invalid_or_future_date": 0,
+    "oldest_valid_verification_date": "2026-07-24",
+    "latest_valid_verification_date": "2026-12-23",
+    "methodology": "Age of recorded venue price verification in Bangkok calendar days. Missing, invalid and future dates are not counted as verified."
+  }
 }
