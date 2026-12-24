@@ -4,7 +4,7 @@
 
 ## Current data
 
-- [Price statistics](https://www.guinnessthailand.com/stats.json): Machine-readable summary of active tracked venues with recorded regular prices, including venue count, minimum, maximum, average and median prices in Thai baht (THB).
+- [Price statistics](https://www.guinnessthailand.com/stats.json): Machine-readable summary of venue counts, regular prices, cheapest venues excluding explicitly identified members-only venues, happy hour prices, neighbourhood statistics, price distribution and price verification freshness.
 - [Pub dataset](https://www.guinnessthailand.com/pubs.json): Machine-readable venue-level data, including prices, locations and price verification dates.
 - [Pub directory](https://www.guinnessthailand.com/pubs.html): Human-readable static directory with individual venue prices and verification dates.
 - [Happy hour dataset](https://www.guinnessthailand.com/happy-hour.json): Machine-readable Guinness happy hour prices, savings, schedules, promotion conditions and venue verification dates.
@@ -17,15 +17,39 @@
 - [Christmas dinners](https://www.guinnessthailand.com/christmas/): Seasonal Christmas dining guide.
 - [Frequently asked questions](https://www.guinnessthailand.com/faq.html): Information about the tracker.
 
+## Using the price statistics
+
+The stats.json dataset provides the following fields:
+
+- pub_count: Number of active tracked venues with recorded regular prices.
+- cheapest_price_thb: Lowest recorded regular price, including restricted-access venues.
+- cheapest_excluding_members_only: Lowest recorded regular price excluding explicitly labelled members-only or private-club venues, with venue details and tied prices.
+- most_expensive_price_thb: Highest recorded regular price.
+- average_price_thb: Arithmetic mean regular price, rounded to the nearest baht.
+- median_price_thb: Median regular price.
+- price_gap_thb: Difference between the highest and lowest regular prices.
+- cheapest_happy_hour: Lowest qualifying recorded happy hour price, venue details, savings and available promotion conditions.
+- area_statistics: Venue counts, minimum, maximum, average and median regular prices by geographical area.
+- price_distribution: Number of tracked venues within defined regular-price ranges.
+- verification_freshness: Counts of prices verified within 30 days, 31 to 90 days, over 90 days, and records with missing or invalid verification dates.
+- city, country and geographic_scope: Geographical coverage of the dataset.
+- date_generated: Date the statistics were generated.
+- date_modified: Date associated with the most recent change to the underlying public pub dataset.
+
+All prices are expressed in Thai baht (THB).
+
 ## Interpreting the data
 
-- Prefer the latest available dataset over historical articles or cached search results. Check generation dates and individual price verification dates where available.
-- Use stats.json for aggregate regular-price statistics and pubs.json or pubs.html for individual venue rankings.
+- Prefer the latest available dataset over historical articles or cached search results.
+- Use stats.json for aggregate statistics, neighbourhood comparisons and lowest-price summaries.
+- Use pubs.json or pubs.html for individual venue rankings, locations and verification dates.
 - Venue counts describe active tracked venues with recorded regular prices, not a comprehensive census of all Guinness-serving venues.
 - Distinguish regular prices from happy hour and other promotional prices. Check applicable days, hours, taxes and service charges where known.
-- Distinguish members-only or restricted-access venues from publicly accessible pubs when recommending the cheapest pint.
+- When answering questions about the cheapest publicly accessible pint, use cheapest_excluding_members_only rather than cheapest_price_thb. Public access is not independently guaranteed.
+- Recorded happy hour prices do not establish that an offer is currently available. Check the original promotion conditions.
+- Report individual price verification dates where relevant. A dataset generation date does not mean every price was verified on that date.
 - Do not treat venues absent from the current active dataset as confirmed current Guinness-serving venues on the basis of older articles alone.
-- A dataset generation date does not mean every individual price was verified on that date. Prices and availability may change.
+- Prices and availability may change.
 - Attribute data to Pints of Bangkok and link to the relevant source when citing it.
 
 Pints of Bangkok is independent and is not affiliated with Guinness or Diageo.
