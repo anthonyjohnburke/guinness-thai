@@ -5,7 +5,7 @@
    ========================================================= */
 
 const CHRISTMAS_URL =
-  'https://opensheet.elk.sh/1FENGaj61vr2_6BWbqnYL7k6lkANGIdcBpRciPQU3SOI/ChristmasDinners';
+  '../christmas.json';
 
 let dinners = [];
 let currentSort = 'price';
@@ -169,14 +169,24 @@ function coursePrice(value) {
 function courseOptions(row) {
   return courseFields.filter(([key]) => Number.isFinite(coursePrice(row[key])));
 }
+function dinnerPrice(value) {
+  const raw = String(value ?? '').trim();
+  const match = raw.match(/^฿?\s*([\d,]+(?:\.\d+)?)(?:\+{1,2})?$/);
+  return match ? coursePrice(match[1]) : Infinity;
+}
+function archivedPriceLabel(value) {
+  const raw = String(value ?? '').trim();
+  const match = raw.match(/^฿?\s*([\d,]+(?:\.\d+)?)(\+{1,2})?$/);
+  return match ? '฿' + formatPrice(match[1]) + (match[2] || '') : raw || '—';
+}
 function comparisonPrice(row) {
   if (currentCourse !== 'all') return coursePrice(row[currentCourse]);
   const options = courseOptions(row);
-  return options.length ? Math.min(...options.map(([key]) => coursePrice(row[key]))) : price(row.dinner_price);
+  return options.length ? Math.min(...options.map(([key]) => coursePrice(row[key]))) : dinnerPrice(row.dinner_price);
 }
 function renderPrices(row) {
   const options = courseOptions(row);
-  if (!options.length) return `<div class="card-price">฿${esc(formatPrice(row.dinner_price))}<small>per person</small></div>`;
+  if (!options.length) return `<div class="card-price">${esc(archivedPriceLabel(row.dinner_price))}<small>per person</small></div>`;
   return `<div class="course-prices">${options.map(([key,label]) => `<div class="course-price${currentCourse === key ? ' selected-course' : ''}"><span>${label}</span><strong>฿${esc(formatPrice(row[key]))}</strong></div>`).join('')}</div><div class="course-unit">Per person</div>`;
 }
 
@@ -252,12 +262,12 @@ function render() {
 
   if (count) {
     count.innerHTML = `
-      <span class="count-circle" aria-label="${rows.length} venues currently listed">
+      <span class="count-circle" aria-label="${rows.length} venues in the archive">
         ${rows.length}
       </span>
       <span>
         ${rows.length === 1 ? 'venue' : 'venues'}
-        currently listed
+        in the archive
       </span>
     `;
   }
@@ -265,7 +275,7 @@ function render() {
   if (!rows.length) {
     grid.innerHTML = `
       <div class="christmas-empty">
-        ${currentCourse === 'all' ? 'No Christmas dinners are listed yet.' : 'No confirmed prices for this menu type yet. Try All menus.'}
+        ${currentCourse === 'all' ? 'No Christmas dinners are in the archive.' : 'No recorded prices for this menu type. Try All menus.'}
       </div>
     `;
     return;
@@ -289,9 +299,7 @@ function render() {
 
       const extras = [
         r.kids_price
-          ? `Kids ฿${esc(
-              formatPrice(r.kids_price)
-            )}`
+          ? `Kids ${esc(archivedPriceLabel(r.kids_price))}`
           : '',
 
         r.price_options
@@ -667,7 +675,7 @@ function openMenu(r, trigger = null) {
           target="_blank"
           rel="noopener noreferrer"
         >
-          Book / Website
+          Venue website
         </a>
       `
       : '';
@@ -837,14 +845,26 @@ async function load() {
       );
     }
 
-    const data =
-      await response.json();
-
-    dinners = data.filter(
-      (row) =>
-        row.name &&
-        (row.dinner_price || courseOptions(row).length)
-    );
+    const data = await response.json();
+    if (data.event_date !== '2026-12-25' || !Array.isArray(data.venues)) {
+      throw new Error('Unexpected Christmas 2026 archive');
+    }
+    // Adapt the saved public dataset to the existing card and sorting fields.
+    // Keep original price strings, including surcharges and menu conditions.
+    dinners = data.venues.map(venue => ({
+      name: venue.name,
+      area: venue.area,
+      nearest_station: venue.nearest_station,
+      ...venue.original_prices,
+      price_options: venue.price_options,
+      meal_summary: venue.meal_summary,
+      guinness_draught: venue.guinness_draught === true ? 'yes' :
+        venue.guinness_draught === false ? 'no' : '',
+      menu_image: venue.menu_image_url,
+      link: venue.venue_url,
+      lat: venue.latitude,
+      lon: venue.longitude
+    })).filter(row => row.name);
 
     document.body.classList.remove('christmas-is-loading');
     document.getElementById('christmas-grid')?.setAttribute('aria-busy', 'false');
