@@ -8,8 +8,8 @@
   "average_price_thb": 348,
   "median_price_thb": 340,
   "source": "https://www.guinnessthailand.com/pubs.json",
-  "date_generated": "2026-12-28",
-  "date_modified": "2026-12-28",
+  "date_generated": "2026-12-29",
+  "date_modified": "2026-12-29",
   "publisher": "Pints of Bangkok",
   "methodology": "Active venues with a positive recorded regular price; verification dates are venue-specific.",
   "stats_schema_version": 2,
@@ -305,14 +305,14 @@
     }
   ],
   "verification_freshness": {
-    "as_of": "2026-12-28",
-    "verified_0_30_days": 73,
+    "as_of": "2026-12-29",
+    "verified_0_30_days": 74,
     "verified_31_90_days": 22,
-    "verified_over_90_days": 6,
+    "verified_over_90_days": 5,
     "missing_date": 0,
     "invalid_or_future_date": 0,
     "oldest_valid_verification_date": "2026-07-24",
-    "latest_valid_verification_date": "2026-12-28",
+    "latest_valid_verification_date": "2026-12-29",
     "methodology": "Age of recorded venue price verification in Bangkok calendar days. Missing, invalid and future dates are not counted as verified."
   }
 }
