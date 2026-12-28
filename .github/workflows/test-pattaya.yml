@@ -21,3 +21,19 @@ jobs:
 
       - name: Test Pattaya data connection
         run: python scripts/update_pattaya.py
+
+      - name: Generate Pattaya preview datasets
+        run: |
+          python scripts/update_pattaya.py --publish
+          test -s pattaya.json
+          test -s pattaya-stats.json
+
+      - name: Save Pattaya preview datasets
+        uses: actions/upload-artifact@v4
+        with:
+          name: pattaya-preview
+          path: |
+            pattaya.json
+            pattaya-stats.json
+          retention-days: 14
+          if-no-files-found: error
