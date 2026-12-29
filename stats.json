@@ -24,7 +24,7 @@
         "area": "Nana",
         "type": "International",
         "price_thb": 250,
-        "price_verified": "2026-11-22",
+        "price_verified": "2026-12-29",
         "venue_url": null,
         "google_maps_url": "https://maps.app.goo.gl/FmZU3cWE6B9WE7Qz8"
       },
@@ -306,8 +306,8 @@
   ],
   "verification_freshness": {
     "as_of": "2026-12-29",
-    "verified_0_30_days": 74,
-    "verified_31_90_days": 22,
+    "verified_0_30_days": 75,
+    "verified_31_90_days": 21,
     "verified_over_90_days": 5,
     "missing_date": 0,
     "invalid_or_future_date": 0,
